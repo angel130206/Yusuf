@@ -1,4 +1,3 @@
-<!doctype html>
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
@@ -6,25 +5,29 @@
     <title>Hub Belajar SAS Kelas IX • Semua Mata Pelajaran</title>
     <style>
       :root {
-        --bg-canvas: #faf8f5;
-        --bg-outer: #ffd426;
-        --ink: #111111;
+        --bg-canvas: #121212;
+        --bg-outer: #080808;
+        --surface: #1a1a1a;
+        --surface-elevated: #242424;
+        --ink: #f5f5f5;
+        --muted: #a3a3a3;
         --white: #ffffff;
-        --yellow: #ffd426;
-        --green: #2ce651;
-        --lime: #a3e635;
-        --pink: #ff6b9e;
-        --purple: #8b5cf6;
-        --amber: #fbbf24;
-        --blue: #38bdf8;
-        --orange: #fb923c;
-        --teal: #2dd4bf;
-        --rose: #fb7185;
-        --gray: #9ca3af;
-        --border: 2.5px solid #111111;
-        --shadow-sm: 3px 3px 0px #111111;
-        --shadow-md: 5px 5px 0px #111111;
-        --shadow-lg: 8px 8px 0px #111111;
+        --black: #000000;
+        --yellow: #ffffff;
+        --green: #e5e5e5;
+        --lime: #d4d4d4;
+        --pink: #d4d4d4;
+        --purple: #737373;
+        --amber: #e5e5e5;
+        --blue: #d4d4d4;
+        --orange: #a3a3a3;
+        --teal: #e5e5e5;
+        --rose: #a3a3a3;
+        --gray: #525252;
+        --border: 2px solid #f5f5f5;
+        --shadow-sm: 3px 3px 0px #ffffff;
+        --shadow-md: 5px 5px 0px #ffffff;
+        --shadow-lg: 8px 8px 0px #ffffff;
       }
 
       * {
@@ -40,12 +43,12 @@
         background-color: var(--bg-outer);
         background-image:
           radial-gradient(
-            circle at 10% 35%,
-            var(--pink) 0,
-            var(--pink) 120px,
-            transparent 121px
+            circle at 12% 30%,
+            #171717 0,
+            #171717 130px,
+            transparent 131px
           ),
-          linear-gradient(155deg, transparent 58%, var(--purple) 58.3%);
+          linear-gradient(155deg, transparent 58%, #141414 58.3%);
         min-height: 100vh;
         color: var(--ink);
         display: flex;
@@ -57,7 +60,7 @@
         width: 100%;
         max-width: 980px;
         background-color: var(--bg-canvas);
-        border: 3px solid var(--ink);
+        border: 2.5px solid var(--ink);
         border-radius: clamp(20px, 4vw, 32px);
         box-shadow: var(--shadow-lg);
         padding: clamp(16px, 3.5vw, 32px);
@@ -100,7 +103,7 @@
       }
 
       .neo-btn {
-        background: var(--white);
+        background: var(--surface);
         border: var(--border);
         border-radius: 12px;
         box-shadow: var(--shadow-sm);
@@ -118,24 +121,30 @@
         cursor: pointer;
         transition:
           transform 0.1s ease,
-          box-shadow 0.1s ease;
+          box-shadow 0.1s ease,
+          background-color 0.15s ease;
       }
 
       .neo-btn:hover {
         transform: translate(-1px, -1px);
-        box-shadow: 4px 4px 0px var(--ink);
+        box-shadow: 4px 4px 0px var(--white);
+        background: var(--surface-elevated);
       }
 
       .neo-btn:active {
         transform: translate(2px, 2px);
-        box-shadow: 1px 1px 0px var(--ink);
+        box-shadow: 1px 1px 0px var(--white);
       }
 
-      .neo-btn.yellow {
-        background: var(--yellow);
-      }
+      .neo-btn.yellow,
       .neo-btn.green {
-        background: var(--green);
+        background: var(--white);
+        color: var(--black);
+      }
+
+      .neo-btn.yellow:hover,
+      .neo-btn.green:hover {
+        background: #e5e5e5;
       }
 
       /* Breadcrumb */
@@ -147,11 +156,12 @@
         font-size: 0.84rem;
         font-weight: 700;
         margin-bottom: 16px;
-        background: var(--white);
+        background: var(--surface);
         border: 2px solid var(--ink);
         border-radius: 12px;
         padding: 8px 12px;
-        box-shadow: 2px 2px 0px var(--ink);
+        box-shadow: 2px 2px 0px var(--white);
+        color: var(--ink);
       }
 
       .crumb-link {
@@ -161,7 +171,8 @@
       }
 
       .crumb-link:hover {
-        color: #4f46e5;
+        color: var(--white);
+        opacity: 0.8;
       }
 
       /* Hero Title */
@@ -177,8 +188,9 @@
       }
 
       .pill-badge {
-        background: var(--white);
-        border: 2px solid var(--ink);
+        background: var(--surface);
+        color: var(--ink);
+        border: 1.8px solid var(--ink);
         border-radius: 999px;
         padding: 4px 12px;
         font-size: 0.76rem;
@@ -190,11 +202,14 @@
         gap: 6px;
       }
 
-      .pill-badge.pink {
-        background: var(--pink);
-      }
       .pill-badge.green {
-        background: var(--green);
+        background: var(--white);
+        color: var(--black);
+      }
+
+      .pill-badge.pink {
+        background: var(--surface-elevated);
+        color: var(--ink);
       }
 
       h1 {
@@ -203,11 +218,12 @@
         line-height: 1.15;
         letter-spacing: -0.03em;
         margin-bottom: 8px;
+        color: var(--white);
       }
 
       .subtitle {
         font-size: 0.95rem;
-        color: #374151;
+        color: var(--muted);
         font-weight: 600;
         line-height: 1.5;
       }
@@ -221,7 +237,7 @@
 
       .search-box {
         flex: 1;
-        background: var(--white);
+        background: var(--surface);
         border: var(--border);
         border-radius: 14px;
         box-shadow: var(--shadow-sm);
@@ -241,11 +257,11 @@
         font-family: inherit;
         font-size: 0.94rem;
         font-weight: 600;
-        color: var(--ink);
+        color: var(--white);
       }
 
       .search-box input::placeholder {
-        color: #6b7280;
+        color: #737373;
       }
 
       .clear-search {
@@ -261,7 +277,8 @@
       .filter-btn {
         width: 50px;
         height: 50px;
-        background: var(--yellow);
+        background: var(--white);
+        color: var(--black);
         border: var(--border);
         border-radius: 14px;
         box-shadow: var(--shadow-sm);
@@ -277,7 +294,7 @@
 
       .filter-btn:active {
         transform: translate(2px, 2px);
-        box-shadow: 1px 1px 0px var(--ink);
+        box-shadow: 1px 1px 0px var(--white);
       }
 
       /* Section Header */
@@ -293,12 +310,14 @@
       .section-title {
         font-size: 1.15rem;
         font-weight: 800;
+        color: var(--white);
       }
 
       .progress-text {
         font-size: 0.84rem;
         font-weight: 700;
-        background: var(--white);
+        background: var(--surface);
+        color: var(--ink);
         border: 2px solid var(--ink);
         padding: 5px 11px;
         border-radius: 10px;
@@ -344,12 +363,13 @@
         border-bottom: none;
         border-radius: 12px 12px 0 0;
         z-index: 1;
+        background: var(--surface-elevated) !important;
       }
 
       .folder-body {
         position: relative;
         z-index: 2;
-        background: var(--white);
+        background: var(--surface);
         border: var(--border);
         border-radius: 0 18px 18px 18px;
         box-shadow: var(--shadow-md);
@@ -359,6 +379,11 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+        transition: background-color 0.15s ease;
+      }
+
+      .folder-card:hover .folder-body {
+        background: #1f1f1f;
       }
 
       .folder-top {
@@ -376,21 +401,23 @@
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
+        background: var(--white) !important;
+        color: var(--black) !important;
       }
 
       .folder-meta {
         font-size: 0.82rem;
         font-weight: 700;
-        color: #4b5563;
+        color: var(--muted);
         line-height: 1.45;
         padding-top: 2px;
       }
 
       .status-tag {
         display: inline-block;
-        background: var(--green);
-        color: var(--ink);
-        border: 1.5px solid var(--ink);
+        background: var(--white);
+        color: var(--black);
+        border: 1.5px solid var(--white);
         font-size: 0.68rem;
         font-weight: 800;
         padding: 1px 7px;
@@ -399,8 +426,9 @@
       }
 
       .status-tag.pending {
-        background: #f3f4f6;
-        color: #4b5563;
+        background: transparent;
+        color: var(--muted);
+        border: 1.5px solid #525252;
       }
 
       .folder-title {
@@ -411,6 +439,7 @@
         justify-content: space-between;
         align-items: center;
         gap: 8px;
+        color: var(--white);
       }
 
       /* Views */
@@ -435,7 +464,7 @@
       }
 
       .detail-header {
-        background: var(--white);
+        background: var(--surface);
         border: var(--border);
         border-radius: 20px;
         box-shadow: var(--shadow-md);
@@ -463,7 +492,7 @@
 
       /* Stimulus Box */
       .stimulus-box {
-        background: #fef9c3;
+        background: var(--surface-elevated);
         border: var(--border);
         border-radius: 18px;
         box-shadow: var(--shadow-sm);
@@ -475,8 +504,8 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: var(--ink);
-        color: var(--yellow);
+        background: var(--white);
+        color: var(--black);
         font-size: 0.75rem;
         font-weight: 800;
         padding: 4px 10px;
@@ -503,7 +532,7 @@
 
       /* Kisi-Kisi Item Card */
       .item-card {
-        background: var(--white);
+        background: var(--surface);
         border: var(--border);
         border-radius: 20px;
         box-shadow: var(--shadow-md);
@@ -512,7 +541,7 @@
       }
 
       .item-card.done {
-        border-color: #15803d;
+        border-style: dashed;
       }
 
       .item-top {
@@ -536,25 +565,34 @@
         font-weight: 800;
         padding: 3px 9px;
         border-radius: 8px;
-        border: 1.8px solid var(--ink);
+        border: 1.6px solid var(--ink);
         background: var(--bg-canvas);
+        color: var(--ink);
       }
 
       .tag.no {
-        background: var(--yellow);
+        background: var(--white);
+        color: var(--black);
       }
+
       .tag.level {
-        background: #e0e7ff;
+        background: #262626;
+        color: var(--white);
       }
+
       .tag.bentuk {
-        background: #fce7f3;
+        background: #171717;
+        color: var(--muted);
       }
+
       .tag.mapel {
-        background: #dcfce7;
+        background: #333333;
+        color: var(--white);
       }
 
       .check-btn {
-        background: var(--white);
+        background: var(--bg-canvas);
+        color: var(--ink);
         border: 2px solid var(--ink);
         border-radius: 10px;
         padding: 5px 10px;
@@ -564,10 +602,14 @@
         display: inline-flex;
         align-items: center;
         gap: 5px;
+        transition:
+          background-color 0.15s ease,
+          color 0.15s ease;
       }
 
       .check-btn.checked {
-        background: var(--green);
+        background: var(--white);
+        color: var(--black);
       }
 
       .item-tp {
@@ -575,13 +617,14 @@
         font-weight: 800;
         margin-bottom: 8px;
         line-height: 1.35;
+        color: var(--white);
       }
 
       .item-indikator {
         font-size: 0.9rem;
-        color: #374151;
-        background: #f3f4f6;
-        border-left: 4px solid var(--ink);
+        color: #d4d4d4;
+        background: #111111;
+        border-left: 4px solid var(--white);
         padding: 10px 14px;
         border-radius: 0 10px 10px 0;
         margin-bottom: 14px;
@@ -600,6 +643,7 @@
 
       .sub-tab {
         background: var(--bg-canvas);
+        color: var(--ink);
         border: 2px solid var(--ink);
         border-radius: 10px;
         padding: 7px 12px;
@@ -610,16 +654,20 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
+        transition:
+          background-color 0.15s ease,
+          color 0.15s ease;
       }
 
       .sub-tab.active {
-        background: var(--ink);
-        color: var(--white);
+        background: var(--white);
+        color: var(--black);
       }
 
       .tab-panel {
         display: none;
-        background: #fafafa;
+        background: #101010;
+        color: var(--ink);
         border: 2px solid var(--ink);
         border-radius: 14px;
         padding: 15px 17px;
@@ -634,7 +682,7 @@
       }
 
       .tab-panel.pembahasan-panel {
-        background: #ecfdf5;
+        background: #181818;
       }
 
       .option-list {
@@ -651,8 +699,9 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: var(--green);
-        border: 2px solid var(--ink);
+        background: var(--white);
+        color: var(--black);
+        border: 2px solid var(--white);
         padding: 3px 11px;
         border-radius: 8px;
         font-weight: 800;
@@ -662,7 +711,7 @@
 
       /* Placeholder / Empty Subject State */
       .placeholder-box {
-        background: var(--white);
+        background: var(--surface);
         border: var(--border);
         border-radius: 22px;
         box-shadow: var(--shadow-md);
@@ -680,17 +729,20 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        background: var(--white) !important;
+        color: var(--black) !important;
       }
 
       .placeholder-box h3 {
         font-size: 1.25rem;
         font-weight: 800;
         margin-bottom: 8px;
+        color: var(--white);
       }
 
       .placeholder-desc {
         font-size: 0.94rem;
-        color: #374151;
+        color: var(--muted);
         line-height: 1.65;
         max-width: 560px;
         margin: 0 auto 18px;
@@ -700,7 +752,7 @@
       .empty-state {
         text-align: center;
         padding: 36px 16px;
-        background: var(--white);
+        background: var(--surface);
         border: var(--border);
         border-radius: 20px;
         box-shadow: var(--shadow-sm);
@@ -710,7 +762,7 @@
       .modal-backdrop {
         position: fixed;
         inset: 0;
-        background: rgba(17, 17, 17, 0.55);
+        background: rgba(0, 0, 0, 0.78);
         display: none;
         align-items: center;
         justify-content: center;
@@ -724,7 +776,7 @@
 
       .modal-card {
         background: var(--bg-canvas);
-        border: 3px solid var(--ink);
+        border: 2.5px solid var(--ink);
         border-radius: 24px;
         box-shadow: var(--shadow-lg);
         max-width: 500px;
@@ -739,13 +791,14 @@
         display: flex;
         align-items: center;
         gap: 8px;
+        color: var(--white);
       }
 
       .spec-table {
         width: 100%;
         border-collapse: collapse;
         margin-bottom: 16px;
-        background: var(--white);
+        background: var(--surface);
         border: 2px solid var(--ink);
       }
 
@@ -754,11 +807,13 @@
         padding: 8px 10px;
         font-size: 0.87rem;
         font-weight: 600;
+        color: var(--ink);
       }
 
       .spec-table td:first-child {
         font-weight: 800;
-        background: #fef3c7;
+        background: var(--white);
+        color: var(--black);
         width: 40%;
       }
 
@@ -906,21 +961,17 @@
       <div id="topicsView" class="view-section">
         <div class="detail-header">
           <div class="detail-title-wrap">
-            <div
-              class="folder-icon-box"
-              id="subjectHeaderIcon"
-              style="background: var(--yellow)"
-            ></div>
+            <div class="folder-icon-box" id="subjectHeaderIcon"></div>
             <div>
               <h2
                 id="subjectHeaderTitle"
-                style="font-size: 1.25rem; font-weight: 800"
+                style="font-size: 1.25rem; font-weight: 800; color: #ffffff"
               >
                 Mata Pelajaran
               </h2>
               <p
                 id="subjectHeaderSubtitle"
-                style="font-size: 0.85rem; font-weight: 600; color: #4b5563"
+                style="font-size: 0.85rem; font-weight: 600; color: #a3a3a3"
               >
                 Keterangan
               </p>
@@ -941,18 +992,17 @@
       <div id="detailView" class="view-section">
         <div class="detail-header">
           <div class="detail-title-wrap">
-            <div
-              class="folder-icon-box"
-              id="detailIcon"
-              style="background: var(--yellow)"
-            ></div>
+            <div class="folder-icon-box" id="detailIcon"></div>
             <div>
-              <h2 id="detailTitle" style="font-size: 1.25rem; font-weight: 800">
+              <h2
+                id="detailTitle"
+                style="font-size: 1.25rem; font-weight: 800; color: #ffffff"
+              >
                 Judul Bab / Koleksi
               </h2>
               <p
                 id="detailSubtitle"
-                style="font-size: 0.85rem; font-weight: 600; color: #4b5563"
+                style="font-size: 0.85rem; font-weight: 600; color: #a3a3a3"
               >
                 Subjudul
               </p>
@@ -2076,7 +2126,7 @@
           penjelasan:
             "<strong>Pesan tersirat</strong> adalah makna mendalam di balik kata-kata gurindam yang perlu ditafsirkan secara kontekstual dalam kehidupan sosial (tidak tertulis secara harfiah kata per kata).",
           contoh:
-            "Bacalah gurindam berikut:<br><em>Kurang pikir kurang siasat,<br>Tentu dirimu kelak tersesat.</em><br><br>Tentukan <strong>Benar</strong> atau <strong>Salah</strong>: Pesan tersirat gurindam di atas adalah kita perlu mempertimbangkan dampak sebelum mengambil keputusan agar tidak mengalami kegagalan.",
+            "Bacalah gurindam berikut!<br><em>Kurang pikir kurang siasat,<br>Tentu dirimu kelak tersesat.</em><br><br>Tentukan <strong>Benar</strong> atau <strong>Salah</strong>: Pesan tersirat gurindam di atas adalah kita perlu mempertimbangkan dampak sebelum mengambil keputusan agar tidak mengalami kegagalan.",
           kunci: "BENAR",
           pembahasan:
             "<em>'Kurang pikir kurang siasat'</em> menyiratkan tindakan tergesa-gesa tanpa perencanaan matang, sedangkan <em>'tersesat'</em> melambangkan kegagalan atau kesalahan arah hidup.",
@@ -2112,7 +2162,7 @@
           penjelasan:
             "<strong>Pantun teka-teki</strong> memuat petunjuk ciri-ciri suatu benda atau makhluk pada baris ke-3 dan ke-4. Jawaban beserta alasannya harus sesuai secara logis dengan seluruh petunjuk pada isi pantun.",
           contoh:
-            "Bacalah pantun teka-teki berikut:<br><em>Berlayar perahu menuju selat,<br>Singgah sebentar di Pulau Bintan.<br>Kalau tuan bijak dan hebat,<br>Hewan apa tanduknya di kaki depan?</em><br><br>Jika jawabannya adalah <strong>ayam jantan</strong>, pilih <strong>dua</strong> alasan logis yang mendukung jawaban tersebut!<br><ol class='option-list' type='1'><li>Ayam jantan memiliki jalu runcing menyerupai tanduk pada bagian kakinya.</li><li>Ayam jantan berkokok setiap pagi membangunkan warga.</li><li>Bagian kepala ayam jantan tidak memiliki tanduk seperti sapi atau kambing.</li><li>Ayam termasuk hewan unggas yang bertelur.</li></ol>",
+            "Bacalah pantun teka-teki berikut!<br><em>Berlayar perahu menuju selat,<br>Singgah sebentar di Pulau Bintan.<br>Kalau tuan bijak dan hebat,<br>Hewan apa tanduknya di kaki depan?</em><br><br>Jika jawabannya adalah <strong>ayam jantan</strong>, pilih <strong>dua</strong> alasan logis yang mendukung jawaban tersebut!<br><ol class='option-list' type='1'><li>Ayam jantan memiliki jalu runcing menyerupai tanduk pada bagian kakinya.</li><li>Ayam jantan berkokok setiap pagi membangunkan warga.</li><li>Bagian kepala ayam jantan tidak memiliki tanduk seperti sapi atau kambing.</li><li>Ayam termasuk hewan unggas yang bertelur.</li></ol>",
           kunci: "Pernyataan 1 dan 3",
           pembahasan:
             "Petunjuk pantun berfokus pada <em>'tanduknya di kaki'</em>. Jalu pada kaki ayam jantan menyerupai tanduk (alasan 1), dan tanduk itu memang tidak berada di kepala (alasan 3).",
@@ -2397,10 +2447,10 @@
           const card = document.createElement("div");
           card.className = "folder-card";
           card.innerHTML = `
-          <div class="folder-tab" style="background: ${subj.color};"></div>
+          <div class="folder-tab"></div>
           <div class="folder-body">
             <div class="folder-top">
-              <div class="folder-icon-box" style="background: ${subj.color};">
+              <div class="folder-icon-box">
                 ${subj.icon}
               </div>
               <div class="folder-meta">
@@ -2411,8 +2461,8 @@
                       : `<span class="status-tag pending">MENYUSUL</span>`
                   }
                 </div>
-                <div style="font-weight: 700; color: #374151;">Mapel ${subj.num}</div>
-                <div style="margin-top: 3px; color: #111111;">
+                <div style="font-weight: 700; color: #A3A3A3;">Mapel ${subj.num}</div>
+                <div style="margin-top: 3px; color: #F5F5F5;">
                   ${subj.ready ? `Progres: ${doneCount}/${subjItems.length} selesai` : "Menunggu kisi-kisi"}
                 </div>
               </div>
@@ -2434,8 +2484,6 @@
         const subj = SUBJECTS.find((s) => s.id === subjectId);
 
         document.getElementById("subjectHeaderIcon").innerHTML = subj.icon;
-        document.getElementById("subjectHeaderIcon").style.background =
-          subj.color;
         document.getElementById("subjectHeaderTitle").textContent =
           `${subj.num}. ${subj.fullName}`;
         document.getElementById("subjectHeaderSubtitle").textContent =
@@ -2479,16 +2527,16 @@
 
             html += `
             <div class="folder-card" onclick="openCollection('${col.id}')">
-              <div class="folder-tab" style="background: ${col.color};"></div>
+              <div class="folder-tab"></div>
               <div class="folder-body">
                 <div class="folder-top">
-                  <div class="folder-icon-box" style="background: ${col.color};">
+                  <div class="folder-icon-box">
                     ${col.icon}
                   </div>
                   <div class="folder-meta">
                     <div>${col.meta}</div>
-                    <div style="font-weight: 600; color: #6B7280; margin-top: 2px;">${col.subMeta}</div>
-                    <div style="margin-top: 5px; color: #111111;">Selesai: ${countDone}/${totalInCol}</div>
+                    <div style="font-weight: 600; color: #A3A3A3; margin-top: 2px;">${col.subMeta}</div>
+                    <div style="margin-top: 5px; color: #F5F5F5;">Selesai: ${countDone}/${totalInCol}</div>
                   </div>
                 </div>
                 <div class="folder-title">
@@ -2505,7 +2553,7 @@
         } else {
           topicsContentArea.innerHTML = `
           <div class="placeholder-box">
-            <div class="placeholder-icon-wrap" style="background: ${subj.color};">
+            <div class="placeholder-icon-wrap">
               ${subj.icon}
             </div>
             <h3>Folder Materi ${subj.name} Siap Diisi</h3>
@@ -2633,8 +2681,8 @@
         if (filtered.length === 0) {
           itemsContainer.innerHTML = `
           <div class="empty-state">
-            <p style="font-size: 1.08rem; font-weight: 800; margin-bottom: 6px;">Materi tidak ditemukan</p>
-            <p style="font-size: 0.9rem; color: #4B5563;">Jika kamu mencari mapel lain (seperti IPA, IPS, Matematika, dll.), klik tombol <strong>Semua Mapel</strong> di pojok kiri atas.</p>
+            <p style="font-size: 1.08rem; font-weight: 800; margin-bottom: 6px; color: #FFFFFF;">Materi tidak ditemukan</p>
+            <p style="font-size: 0.9rem; color: #A3A3A3;">Jika kamu mencari mapel lain (seperti IPA, IPS, Matematika, dll.), klik tombol <strong>Semua Mapel</strong> di pojok kiri atas.</p>
           </div>
         `;
           return;
@@ -2772,14 +2820,14 @@
                 const card = document.createElement("div");
                 card.className = "folder-card";
                 card.innerHTML = `
-                <div class="folder-tab" style="background: ${subj.color};"></div>
+                <div class="folder-tab"></div>
                 <div class="folder-body">
                   <div class="folder-top">
-                    <div class="folder-icon-box" style="background: ${subj.color};">${subj.icon}</div>
+                    <div class="folder-icon-box">${subj.icon}</div>
                     <div class="folder-meta">
                       <div>${subj.ready ? `<span class="status-tag">TERSEDIA • ${subjItems.length} SOAL</span>` : `<span class="status-tag pending">MENYUSUL</span>`}</div>
-                      <div style="font-weight: 700; color: #374151;">Mapel ${subj.num}</div>
-                      <div style="margin-top: 3px; color: #111111;">${subj.ready ? `Progres: ${doneCount}/${subjItems.length} selesai` : "Menunggu kisi-kisi"}</div>
+                      <div style="font-weight: 700; color: #A3A3A3;">Mapel ${subj.num}</div>
+                      <div style="margin-top: 3px; color: #F5F5F5;">${subj.ready ? `Progres: ${doneCount}/${subjItems.length} selesai` : "Menunggu kisi-kisi"}</div>
                     </div>
                   </div>
                   <div class="folder-title"><span>${subj.num}. ${subj.name}</span>${ICONS.arrowRight}</div>
