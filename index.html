@@ -1,0 +1,2836 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hub Belajar SAS Kelas IX • Semua Mata Pelajaran</title>
+    <style>
+      :root {
+        --bg-canvas: #faf8f5;
+        --bg-outer: #ffd426;
+        --ink: #111111;
+        --white: #ffffff;
+        --yellow: #ffd426;
+        --green: #2ce651;
+        --lime: #a3e635;
+        --pink: #ff6b9e;
+        --purple: #8b5cf6;
+        --amber: #fbbf24;
+        --blue: #38bdf8;
+        --orange: #fb923c;
+        --teal: #2dd4bf;
+        --rose: #fb7185;
+        --gray: #9ca3af;
+        --border: 2.5px solid #111111;
+        --shadow-sm: 3px 3px 0px #111111;
+        --shadow-md: 5px 5px 0px #111111;
+        --shadow-lg: 8px 8px 0px #111111;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        background-color: var(--bg-outer);
+        background-image:
+          radial-gradient(
+            circle at 10% 35%,
+            var(--pink) 0,
+            var(--pink) 120px,
+            transparent 121px
+          ),
+          linear-gradient(155deg, transparent 58%, var(--purple) 58.3%);
+        min-height: 100vh;
+        color: var(--ink);
+        display: flex;
+        justify-content: center;
+        padding: clamp(12px, 3vw, 28px);
+      }
+
+      .app-frame {
+        width: 100%;
+        max-width: 980px;
+        background-color: var(--bg-canvas);
+        border: 3px solid var(--ink);
+        border-radius: clamp(20px, 4vw, 32px);
+        box-shadow: var(--shadow-lg);
+        padding: clamp(16px, 3.5vw, 32px);
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      /* SVG Icon Utility */
+      .icon {
+        width: 20px;
+        height: 20px;
+        stroke: currentColor;
+        stroke-width: 2.3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+        flex-shrink: 0;
+      }
+
+      .icon-lg {
+        width: 26px;
+        height: 26px;
+      }
+
+      /* Top Bar */
+      .top-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 22px;
+      }
+
+      .icon-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .neo-btn {
+        background: var(--white);
+        border: var(--border);
+        border-radius: 12px;
+        box-shadow: var(--shadow-sm);
+        height: 42px;
+        min-width: 42px;
+        padding: 0 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        font-family: inherit;
+        font-weight: 700;
+        font-size: 0.88rem;
+        color: var(--ink);
+        cursor: pointer;
+        transition:
+          transform 0.1s ease,
+          box-shadow 0.1s ease;
+      }
+
+      .neo-btn:hover {
+        transform: translate(-1px, -1px);
+        box-shadow: 4px 4px 0px var(--ink);
+      }
+
+      .neo-btn:active {
+        transform: translate(2px, 2px);
+        box-shadow: 1px 1px 0px var(--ink);
+      }
+
+      .neo-btn.yellow {
+        background: var(--yellow);
+      }
+      .neo-btn.green {
+        background: var(--green);
+      }
+
+      /* Breadcrumb */
+      .breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.84rem;
+        font-weight: 700;
+        margin-bottom: 16px;
+        background: var(--white);
+        border: 2px solid var(--ink);
+        border-radius: 12px;
+        padding: 8px 12px;
+        box-shadow: 2px 2px 0px var(--ink);
+      }
+
+      .crumb-link {
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .crumb-link:hover {
+        color: #4f46e5;
+      }
+
+      /* Hero Title */
+      .hero {
+        margin-bottom: 20px;
+      }
+
+      .badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .pill-badge {
+        background: var(--white);
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        padding: 4px 12px;
+        font-size: 0.76rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .pill-badge.pink {
+        background: var(--pink);
+      }
+      .pill-badge.green {
+        background: var(--green);
+      }
+
+      h1 {
+        font-size: clamp(1.75rem, 4.2vw, 2.5rem);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+        margin-bottom: 8px;
+      }
+
+      .subtitle {
+        font-size: 0.95rem;
+        color: #374151;
+        font-weight: 600;
+        line-height: 1.5;
+      }
+
+      /* Search Bar */
+      .search-row {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 24px;
+      }
+
+      .search-box {
+        flex: 1;
+        background: var(--white);
+        border: var(--border);
+        border-radius: 14px;
+        box-shadow: var(--shadow-sm);
+        display: flex;
+        align-items: center;
+        padding: 0 14px;
+        height: 50px;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .search-box input {
+        border: none;
+        outline: none;
+        background: transparent;
+        width: 100%;
+        font-family: inherit;
+        font-size: 0.94rem;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .search-box input::placeholder {
+        color: #6b7280;
+      }
+
+      .clear-search {
+        background: none;
+        border: none;
+        font-weight: 800;
+        cursor: pointer;
+        display: none;
+        color: var(--ink);
+        padding: 4px;
+      }
+
+      .filter-btn {
+        width: 50px;
+        height: 50px;
+        background: var(--yellow);
+        border: var(--border);
+        border-radius: 14px;
+        box-shadow: var(--shadow-sm);
+        font-size: 0.95rem;
+        font-weight: 800;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: transform 0.1s ease;
+      }
+
+      .filter-btn:active {
+        transform: translate(2px, 2px);
+        box-shadow: 1px 1px 0px var(--ink);
+      }
+
+      /* Section Header */
+      .section-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .section-title {
+        font-size: 1.15rem;
+        font-weight: 800;
+      }
+
+      .progress-text {
+        font-size: 0.84rem;
+        font-weight: 700;
+        background: var(--white);
+        border: 2px solid var(--ink);
+        padding: 5px 11px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      /* Responsive Folder Grid (1 col mobile, 2 col tablet, 3 col wide desktop) */
+      .collections-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 20px 18px;
+        margin-bottom: 24px;
+      }
+
+      @media (max-width: 560px) {
+        .collections-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .folder-card {
+        position: relative;
+        cursor: pointer;
+        padding-top: 12px;
+        transition: transform 0.15s ease;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .folder-card:hover {
+        transform: translateY(-3px);
+      }
+
+      .folder-tab {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 46%;
+        height: 20px;
+        border: var(--border);
+        border-bottom: none;
+        border-radius: 12px 12px 0 0;
+        z-index: 1;
+      }
+
+      .folder-body {
+        position: relative;
+        z-index: 2;
+        background: var(--white);
+        border: var(--border);
+        border-radius: 0 18px 18px 18px;
+        box-shadow: var(--shadow-md);
+        padding: 16px;
+        min-height: 152px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .folder-top {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+      }
+
+      .folder-icon-box {
+        width: 52px;
+        height: 52px;
+        border: var(--border);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .folder-meta {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: #4b5563;
+        line-height: 1.45;
+        padding-top: 2px;
+      }
+
+      .status-tag {
+        display: inline-block;
+        background: var(--green);
+        color: var(--ink);
+        border: 1.5px solid var(--ink);
+        font-size: 0.68rem;
+        font-weight: 800;
+        padding: 1px 7px;
+        border-radius: 6px;
+        margin-bottom: 4px;
+      }
+
+      .status-tag.pending {
+        background: #f3f4f6;
+        color: #4b5563;
+      }
+
+      .folder-title {
+        font-size: 1.06rem;
+        font-weight: 800;
+        margin-top: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* Views */
+      .view-section {
+        display: none;
+        animation: slideIn 0.18s ease;
+      }
+
+      .view-section.active {
+        display: block;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .detail-header {
+        background: var(--white);
+        border: var(--border);
+        border-radius: 20px;
+        box-shadow: var(--shadow-md);
+        padding: 16px 18px;
+        margin-bottom: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .detail-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      /* RATA KIRI KANAN (JUSTIFY) UNTUK BAGIAN ISI */
+      .justify-content {
+        text-align: justify;
+        text-justify: inter-word;
+        hyphens: auto;
+      }
+
+      /* Stimulus Box */
+      .stimulus-box {
+        background: #fef9c3;
+        border: var(--border);
+        border-radius: 18px;
+        box-shadow: var(--shadow-sm);
+        padding: 18px;
+        margin-bottom: 20px;
+      }
+
+      .stimulus-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--ink);
+        color: var(--yellow);
+        font-size: 0.75rem;
+        font-weight: 800;
+        padding: 4px 10px;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        letter-spacing: 0.04em;
+      }
+
+      .stimulus-text {
+        font-size: 0.94rem;
+        line-height: 1.7;
+        color: var(--ink);
+        text-align: justify;
+        text-justify: inter-word;
+      }
+
+      .stimulus-text p {
+        margin-bottom: 10px;
+      }
+
+      .stimulus-text p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Kisi-Kisi Item Card */
+      .item-card {
+        background: var(--white);
+        border: var(--border);
+        border-radius: 20px;
+        box-shadow: var(--shadow-md);
+        padding: clamp(16px, 3vw, 22px);
+        margin-bottom: 18px;
+      }
+
+      .item-card.done {
+        border-color: #15803d;
+      }
+
+      .item-top {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .item-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+      }
+
+      .tag {
+        font-size: 0.75rem;
+        font-weight: 800;
+        padding: 3px 9px;
+        border-radius: 8px;
+        border: 1.8px solid var(--ink);
+        background: var(--bg-canvas);
+      }
+
+      .tag.no {
+        background: var(--yellow);
+      }
+      .tag.level {
+        background: #e0e7ff;
+      }
+      .tag.bentuk {
+        background: #fce7f3;
+      }
+      .tag.mapel {
+        background: #dcfce7;
+      }
+
+      .check-btn {
+        background: var(--white);
+        border: 2px solid var(--ink);
+        border-radius: 10px;
+        padding: 5px 10px;
+        font-size: 0.78rem;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .check-btn.checked {
+        background: var(--green);
+      }
+
+      .item-tp {
+        font-size: 1.08rem;
+        font-weight: 800;
+        margin-bottom: 8px;
+        line-height: 1.35;
+      }
+
+      .item-indikator {
+        font-size: 0.9rem;
+        color: #374151;
+        background: #f3f4f6;
+        border-left: 4px solid var(--ink);
+        padding: 10px 14px;
+        border-radius: 0 10px 10px 0;
+        margin-bottom: 14px;
+        line-height: 1.6;
+        text-align: justify;
+        text-justify: inter-word;
+      }
+
+      /* Tabs inside each item */
+      .sub-tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+      }
+
+      .sub-tab {
+        background: var(--bg-canvas);
+        border: 2px solid var(--ink);
+        border-radius: 10px;
+        padding: 7px 12px;
+        font-family: inherit;
+        font-size: 0.82rem;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .sub-tab.active {
+        background: var(--ink);
+        color: var(--white);
+      }
+
+      .tab-panel {
+        display: none;
+        background: #fafafa;
+        border: 2px solid var(--ink);
+        border-radius: 14px;
+        padding: 15px 17px;
+        font-size: 0.93rem;
+        line-height: 1.7;
+        text-align: justify;
+        text-justify: inter-word;
+      }
+
+      .tab-panel.active {
+        display: block;
+      }
+
+      .tab-panel.pembahasan-panel {
+        background: #ecfdf5;
+      }
+
+      .option-list {
+        margin-top: 8px;
+        padding-left: 20px;
+        text-align: justify;
+      }
+
+      .option-list li {
+        margin-bottom: 5px;
+      }
+
+      .answer-key {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--green);
+        border: 2px solid var(--ink);
+        padding: 3px 11px;
+        border-radius: 8px;
+        font-weight: 800;
+        margin-bottom: 10px;
+        text-align: left;
+      }
+
+      /* Placeholder / Empty Subject State */
+      .placeholder-box {
+        background: var(--white);
+        border: var(--border);
+        border-radius: 22px;
+        box-shadow: var(--shadow-md);
+        padding: clamp(22px, 4vw, 34px);
+        text-align: center;
+      }
+
+      .placeholder-icon-wrap {
+        width: 68px;
+        height: 68px;
+        border: var(--border);
+        border-radius: 18px;
+        box-shadow: var(--shadow-sm);
+        margin: 0 auto 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .placeholder-box h3 {
+        font-size: 1.25rem;
+        font-weight: 800;
+        margin-bottom: 8px;
+      }
+
+      .placeholder-desc {
+        font-size: 0.94rem;
+        color: #374151;
+        line-height: 1.65;
+        max-width: 560px;
+        margin: 0 auto 18px;
+        text-align: justify;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 36px 16px;
+        background: var(--white);
+        border: var(--border);
+        border-radius: 20px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      /* Modal */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(17, 17, 17, 0.55);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        z-index: 50;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal-card {
+        background: var(--bg-canvas);
+        border: 3px solid var(--ink);
+        border-radius: 24px;
+        box-shadow: var(--shadow-lg);
+        max-width: 500px;
+        width: 100%;
+        padding: 22px;
+      }
+
+      .modal-card h3 {
+        font-size: 1.2rem;
+        font-weight: 800;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .spec-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 16px;
+        background: var(--white);
+        border: 2px solid var(--ink);
+      }
+
+      .spec-table td {
+        border: 1.5px solid var(--ink);
+        padding: 8px 10px;
+        font-size: 0.87rem;
+        font-weight: 600;
+      }
+
+      .spec-table td:first-child {
+        font-weight: 800;
+        background: #fef3c7;
+        width: 40%;
+      }
+
+      @media (max-width: 480px) {
+        .top-bar {
+          justify-content: space-between;
+        }
+        .neo-btn span.btn-label-hide-xs {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app-frame">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <button
+          class="neo-btn"
+          id="btnHome"
+          title="Kembali ke Daftar 10 Mata Pelajaran"
+        >
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M3 10.5 12 3l9 7.5" />
+            <path d="M5 9.5V20h14V9.5" />
+            <path d="M9 20v-6h6v6" />
+          </svg>
+          <span>Semua Mapel</span>
+        </button>
+
+        <div class="icon-group">
+          <button class="neo-btn" id="btnInfo" title="Informasi Portal Belajar">
+            <svg class="icon" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 16v-4" />
+              <path d="M12 8h.01" />
+            </svg>
+            <span class="btn-label-hide-xs">Info Portal</span>
+          </button>
+          <button
+            class="neo-btn yellow"
+            id="btnShowAllActive"
+            title="Lihat Semua Materi yang Sudah Tersedia"
+          >
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path
+                d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
+              />
+            </svg>
+            <span>Materi Aktif (55)</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" id="breadcrumbBar">
+        <svg class="icon" style="width: 16px; height: 16px" viewBox="0 0 24 24">
+          <path
+            d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"
+          />
+        </svg>
+        <span id="breadcrumbText">Beranda • 10 Mata Pelajaran</span>
+      </nav>
+
+      <!-- Hero -->
+      <section class="hero">
+        <div class="badge-row">
+          <span class="pill-badge green">
+            <svg
+              class="icon"
+              style="width: 14px; height: 14px"
+              viewBox="0 0 24 24"
+            >
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+            SMP Kelas IX • SAS Ganjil
+          </span>
+          <span class="pill-badge pink">Kurikulum Merdeka 2026/2027</span>
+        </div>
+        <h1>Pusat Belajar.<br />Semua Mata Pelajaran.</h1>
+        <p class="subtitle">
+          Pilih mata pelajaran untuk membuka ringkasan materi, contoh soal, dan
+          pembahasan kisi-kisi.
+        </p>
+      </section>
+
+      <!-- Search Bar -->
+      <div class="search-row">
+        <div class="search-box">
+          <svg class="icon" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari mata pelajaran atau materi (misal: IPA, gurindam, modalitas, no 12)..."
+          />
+          <button
+            class="clear-search"
+            id="clearSearch"
+            aria-label="Hapus pencarian"
+          >
+            <svg
+              class="icon"
+              style="width: 18px; height: 18px"
+              viewBox="0 0 24 24"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+        <button
+          class="filter-btn"
+          id="btnFilterToggle"
+          title="Filter Level Kognitif (Semua / L1 / L2 / L3)"
+        >
+          L*
+        </button>
+      </div>
+
+      <!-- VIEW 1: ALL 10 SUBJECTS -->
+      <div id="subjectsView" class="view-section active">
+        <div class="section-header">
+          <h2 class="section-title">Daftar Mata Pelajaran (10 Mapel)</h2>
+          <span class="progress-text" id="globalProgressBadge">
+            <svg
+              class="icon"
+              style="width: 16px; height: 16px"
+              viewBox="0 0 24 24"
+            >
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+            <span>0 / 40 Dikuasai</span>
+          </span>
+        </div>
+
+        <div class="collections-grid" id="subjectsGrid"></div>
+      </div>
+
+      <!-- VIEW 2: SUBJECT TOPICS / FOLDERS -->
+      <div id="topicsView" class="view-section">
+        <div class="detail-header">
+          <div class="detail-title-wrap">
+            <div
+              class="folder-icon-box"
+              id="subjectHeaderIcon"
+              style="background: var(--yellow)"
+            ></div>
+            <div>
+              <h2
+                id="subjectHeaderTitle"
+                style="font-size: 1.25rem; font-weight: 800"
+              >
+                Mata Pelajaran
+              </h2>
+              <p
+                id="subjectHeaderSubtitle"
+                style="font-size: 0.85rem; font-weight: 600; color: #4b5563"
+              >
+                Keterangan
+              </p>
+            </div>
+          </div>
+          <button class="neo-btn" id="btnBackToSubjects">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+            <span>Daftar Mapel</span>
+          </button>
+        </div>
+
+        <div id="topicsContentArea"></div>
+      </div>
+
+      <!-- VIEW 3: DETAIL ITEMS (PENJELASAN, CONTOH, PEMBAHASAN) -->
+      <div id="detailView" class="view-section">
+        <div class="detail-header">
+          <div class="detail-title-wrap">
+            <div
+              class="folder-icon-box"
+              id="detailIcon"
+              style="background: var(--yellow)"
+            ></div>
+            <div>
+              <h2 id="detailTitle" style="font-size: 1.25rem; font-weight: 800">
+                Judul Bab / Koleksi
+              </h2>
+              <p
+                id="detailSubtitle"
+                style="font-size: 0.85rem; font-weight: 600; color: #4b5563"
+              >
+                Subjudul
+              </p>
+            </div>
+          </div>
+          <button class="neo-btn" id="btnBackFromDetail">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+            <span>Kembali</span>
+          </button>
+        </div>
+
+        <div id="stimulusContainer"></div>
+        <div id="itemsContainer"></div>
+      </div>
+    </main>
+
+    <!-- Modal Info Portal -->
+    <div class="modal-backdrop" id="infoModal">
+      <div class="modal-card">
+        <h3>
+          <svg class="icon" viewBox="0 0 24 24">
+            <path
+              d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+            />
+            <path d="M14 2v6h6" />
+            <path d="M16 13H8" />
+            <path d="M16 17H8" />
+            <path d="M10 9H8" />
+          </svg>
+          <span>Struktur Portal Belajar SAS IX</span>
+        </h3>
+        <table class="spec-table">
+          <tr>
+            <td>Total Mata Pelajaran</td>
+            <td>10 Mata Pelajaran (SMP Kelas IX)</td>
+          </tr>
+          <tr>
+            <td>Materi Sudah Terisi</td>
+            <td>
+              Bahasa Indonesia (40 Indikator) &amp; Agama Islam / PAI (5 Bab •
+              15 Indikator)
+            </td>
+          </tr>
+          <tr>
+            <td>Materi Menyusul</td>
+            <td>
+              IPA, IPS, PKN, B. Inggris, Matematika, PJOK, SBK, Informatika
+            </td>
+          </tr>
+          <tr>
+            <td>Fitur Belajar</td>
+            <td>
+              Penjelasan materi, contoh soal, kunci &amp; pembahasan, serta
+              penanda progres
+            </td>
+          </tr>
+        </table>
+        <button class="neo-btn yellow" style="width: 100%" id="btnCloseModal">
+          Tutup
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // SVG Icons Registry (Clean Line Icons, No Emojis)
+      const ICONS = {
+        ipa: `<svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg>`,
+        ips: `<svg class="icon icon-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+        pkn: `<svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
+        inggris: `<svg class="icon icon-lg" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>`,
+        indonesia: `<svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h6"/><path d="M9 11h6"/></svg>`,
+        matematika: `<svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/><line x1="8" y1="18" x2="12" y2="18"/><line x1="16" y1="18" x2="16" y2="18.01"/></svg>`,
+        pjok: `<svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`,
+        agama: `<svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><path d="M19 3v4"/><path d="M21 5h-4"/></svg>`,
+        sbk: `<svg class="icon icon-lg" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>`,
+        informatika: `<svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><polyline points="7 8 10 10 7 12"/><line x1="13" y1="12" x2="17" y2="12"/></svg>`,
+        folder: `<svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
+        bolt: `<svg class="icon icon-lg" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+        book: `<svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
+        feather: `<svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>`,
+        layers: `<svg class="icon icon-lg" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+        compass: `<svg class="icon icon-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
+        arrowRight: `<svg class="icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`,
+        check: `<svg class="icon" style="width:15px;height:15px;" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>`,
+        circle: `<svg class="icon" style="width:15px;height:15px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>`,
+        doc: `<svg class="icon" style="width:15px;height:15px;" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`,
+        help: `<svg class="icon" style="width:15px;height:15px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+        key: `<svg class="icon" style="width:15px;height:15px;" viewBox="0 0 24 24"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>`,
+      };
+
+      // 10 Mata Pelajaran sesuai urutan yang diminta pengguna
+      const SUBJECTS = [
+        {
+          id: "ipa",
+          num: "01",
+          name: "IPA",
+          fullName: "Ilmu Pengetahuan Alam",
+          color: "#2CE651",
+          icon: ICONS.ipa,
+          ready: false,
+          desc: "Ruang siap pakai untuk kisi-kisi Fisika, Kimia, dan Biologi Kelas IX.",
+        },
+        {
+          id: "ips",
+          num: "02",
+          name: "IPS",
+          fullName: "Ilmu Pengetahuan Sosial",
+          color: "#FBBF24",
+          icon: ICONS.ips,
+          ready: false,
+          desc: "Ruang siap pakai untuk kisi-kisi Geografi, Sejarah, Sosiologi, dan Ekonomi.",
+        },
+        {
+          id: "pkn",
+          num: "03",
+          name: "PKN",
+          fullName: "Pendidikan Pancasila & Kewarganegaraan",
+          color: "#FB7185",
+          icon: ICONS.pkn,
+          ready: false,
+          desc: "Ruang siap pakai untuk kisi-kisi UUD 1945, Pancasila, dan kedaulatan.",
+        },
+        {
+          id: "inggris",
+          num: "04",
+          name: "Bahasa Inggris",
+          fullName: "Bahasa Inggris",
+          color: "#38BDF8",
+          icon: ICONS.inggris,
+          ready: false,
+          desc: "Ruang siap pakai untuk kisi-kisi reading comprehension, grammar, dan teks.",
+        },
+        {
+          id: "indonesia",
+          num: "05",
+          name: "Bahasa Indonesia",
+          fullName: "Bahasa Indonesia (SAS 1)",
+          color: "#FFD426",
+          icon: ICONS.indonesia,
+          ready: true,
+          desc: "40 Indikator Lengkap: Teks Diskusi (No. 1–20) dan Puisi Rakyat (No. 21–40).",
+        },
+        {
+          id: "matematika",
+          num: "06",
+          name: "Matematika",
+          fullName: "Matematika",
+          color: "#8B5CF6",
+          icon: ICONS.matematika,
+          ready: false,
+          desc: "Ruang siap pakai untuk kisi-kisi Bilangan Berpangkat, Persamaan Kuadrat, dan Fungsi.",
+        },
+        {
+          id: "pjok",
+          num: "07",
+          name: "PJOK",
+          fullName: "Pendidikan Jasmani, Olahraga & Kesehatan",
+          color: "#FB923C",
+          icon: ICONS.pjok,
+          ready: false,
+          desc: "Ruang siap pakai untuk kisi-kisi permainan bola, atletik, kebugaran, dan kesehatan.",
+        },
+        {
+          id: "agama",
+          num: "08",
+          name: "Agama Islam",
+          fullName: "Pendidikan Agama Islam & Budi Pekerti",
+          color: "#2DD4BF",
+          icon: ICONS.agama,
+          ready: true,
+          desc: "5 Bab Kisi-Kisi Lengkap (15 Indikator Latihan): Menuntut Ilmu & Mim Sukun, Hari Akhir, QS. Ar-Rum, Qurban & Aqiqah, dan Islam di Nusantara.",
+        },
+        {
+          id: "sbk",
+          num: "09",
+          name: "SBK",
+          fullName: "Seni Budaya & Keterampilan",
+          color: "#FF6B9E",
+          icon: ICONS.sbk,
+          ready: false,
+          desc: "Ruang siap pakai untuk kisi-kisi Seni Rupa, Seni Musik, Seni Tari, dan Teater.",
+        },
+        {
+          id: "informatika",
+          num: "10",
+          name: "Informatika",
+          fullName: "Informatika",
+          color: "#A3E635",
+          icon: ICONS.informatika,
+          ready: false,
+          desc: "Ruang siap pakai untuk kisi-kisi Berpikir Komputasional, TIK, Jaringan, dan Algoritma.",
+        },
+      ];
+
+      const STIMULUS_DISKUSI = {
+        label: "CONTOH STIMULUS TEKS DISKUSI (±225 KATA)",
+        paragraphs: [
+          "<strong>(1)</strong> Penggunaan kecerdasan buatan (AI) generatif di kalangan pelajar SMP semakin meluas dalam setahun terakhir. Teknologi ini mampu merangkum materi pelajaran dan membantu menyusun kerangka tulisan dalam hitungan detik. Namun, kehadirannya memicu perdebatan mengenai batas wajar pemanfaatan teknologi dalam proses belajar mandiri.",
+          "<strong>(2)</strong> Kelompok yang mendukung berpendapat bahwa AI berfungsi sebagai tutor pribadi yang inklusif. Menurut survei literasi digital pendidikan tahun 2026, sebanyak 68% siswa merasa lebih cepat memahami konsep sulit ketika berdiskusi dengan asisten virtual. Siswa dapat memperoleh umpan balik instan tanpa harus menunggu jadwal bimbingan di luar jam sekolah.",
+          "<strong>(3)</strong> Sebaliknya, kelompok penentang menilai ketergantungan pada AI berpotensi menumpulkan daya nalar kritis siswa. Apabila pelajar terbiasa menyalin jawaban secara instan, kemampuan menganalisis masalah dan menyusun argumen orisinal akan menurun drastis. Bahkan, beberapa guru menduga meningkatnya keseragaman tugas disebabkan oleh penggunaan alat pembuat teks otomatis.",
+          "<strong>(4)</strong> Oleh karena itu, sekolah sebaiknya tidak melarang penggunaan AI secara mutlak, melainkan menyusun pedoman etika pemanfaatannya. Pelajar harus dilatih untuk memverifikasi fakta dan tetap mengutamakan pemikiran mandiri agar teknologi benar-benar menjadi alat bantu belajar yang mencerdaskan.",
+        ],
+      };
+
+      const INDO_COLLECTIONS = [
+        {
+          id: "diskusi-makna",
+          subjectId: "indonesia",
+          title: "Teks Diskusi: Makna & Fakta",
+          meta: "No. 1 – 7 • 7 indikator",
+          subMeta: "Ide pokok, simpulan, fakta & opini",
+          color: "#9CA3AF",
+          icon: ICONS.folder,
+          range: [1, 7],
+          hasDiskusiStimulus: true,
+        },
+        {
+          id: "diskusi-struktur",
+          subjectId: "indonesia",
+          title: "Struktur & Argumen Diskusi",
+          meta: "No. 8 – 14 • 7 indikator",
+          subMeta: "Asumsi, isu, pro & kontra",
+          color: "#2CE651",
+          icon: ICONS.bolt,
+          range: [8, 14],
+          hasDiskusiStimulus: true,
+        },
+        {
+          id: "diskusi-bahasa",
+          subjectId: "indonesia",
+          title: "Kaidah Bahasa Teks Diskusi",
+          meta: "No. 15 – 20 • 6 indikator",
+          subMeta: "Istilah teknis, modalitas, konjungsi",
+          color: "#FBBF24",
+          icon: ICONS.book,
+          range: [15, 20],
+          hasDiskusiStimulus: true,
+        },
+        {
+          id: "puisi-unsur",
+          subjectId: "indonesia",
+          title: "Unsur & Makna Puisi Rakyat",
+          meta: "No. 21 – 26 • 6 indikator",
+          subMeta: "Pantun, gurindam, dan syair",
+          color: "#A3E635",
+          icon: ICONS.feather,
+          range: [21, 26],
+          hasDiskusiStimulus: false,
+        },
+        {
+          id: "puisi-struktur",
+          subjectId: "indonesia",
+          title: "Ciri & Perbandingan Puisi",
+          meta: "No. 27 – 32 • 6 indikator",
+          subMeta: "Pesan tersirat, sampiran-isi, teka-teki",
+          color: "#FF6B9E",
+          icon: ICONS.layers,
+          range: [27, 32],
+          hasDiskusiStimulus: false,
+        },
+        {
+          id: "puisi-aplikasi",
+          subjectId: "indonesia",
+          title: "Pantun Sehari-hari & Kiasan",
+          meta: "No. 33 – 40 • 8 indikator",
+          subMeta: "Sindiran, sikap, denotatif/konotatif",
+          color: "#8B5CF6",
+          icon: ICONS.compass,
+          range: [33, 40],
+          hasDiskusiStimulus: false,
+        },
+      ];
+
+      const PAI_COLLECTIONS = [
+        {
+          id: "pai-ilmu",
+          subjectId: "agama",
+          title: "1. Menuntut Ilmu & Mim Sukun",
+          meta: "Bab 1 • 3 indikator",
+          subMeta: "QS. Al-Mujadilah: 11, Hadis & Tajwid Mim Sukun",
+          color: "#2DD4BF",
+          icon: ICONS.book,
+        },
+        {
+          id: "pai-hari-akhir",
+          subjectId: "agama",
+          title: "2. Iman kepada Hari Akhir",
+          meta: "Bab 2 • 3 indikator",
+          subMeta: "Perjalanan setelah mati hingga Surga",
+          color: "#38BDF8",
+          icon: ICONS.compass,
+        },
+        {
+          id: "pai-lingkungan",
+          subjectId: "agama",
+          title: "3. Cinta Lingkungan (QS. Ar-Rum)",
+          meta: "Bab 3 • 3 indikator",
+          subMeta: "Dampak perbuatan manusia & QS. Ar-Rum: 41–42",
+          color: "#2CE651",
+          icon: ICONS.layers,
+        },
+        {
+          id: "pai-qurban",
+          subjectId: "agama",
+          title: "4. Penyembelihan, Qurban & Aqiqah",
+          meta: "Bab 4 • 3 indikator",
+          subMeta: "Syarat penyembelihan, ketentuan qurban & aqiqah",
+          color: "#FBBF24",
+          icon: ICONS.bolt,
+        },
+        {
+          id: "pai-nusantara",
+          subjectId: "agama",
+          title: "5. Teori Islam Masuk Nusantara",
+          meta: "Bab 5 • 3 indikator",
+          subMeta: "Teori Gujarat, Makkah, Persia & Tiongkok",
+          color: "#FF6B9E",
+          icon: ICONS.ips,
+        },
+      ];
+
+      const KISI_ITEMS = [
+        {
+          no: 101,
+          displayNo: "PAI 01",
+          subjectId: "agama",
+          collectionId: "pai-ilmu",
+          materi: "Menuntut Ilmu",
+          level: "L1",
+          jenis: "Bab 1",
+          bentuk: "PG",
+          tp: "Memahami kandungan QS. Al-Mujadilah [58]: 11 dan QS. Az-Zumar [39]: 9 tentang keutamaan menuntut ilmu",
+          indikator:
+            "Disajikan kutipan ayat atau terjemahan QS. Al-Mujadilah [58]: 11 tentang menuntut ilmu, murid dapat menentukan janji Allah Swt. bagi orang-orang yang beriman dan berilmu pengetahuan.",
+          penjelasan:
+            "<strong>Dalil Al-Qur'an tentang Menuntut Ilmu (Buku Paket Hal. 6–7):</strong><br>• <strong>QS. Al-Mujadilah [58]: 11:</strong> <em>'...Yarfa'illāhulladzīna āmanū minkum walladzīna ūtul-'ilma darajāt...'</em><br><strong>Terjemahan:</strong> <em>'Allah akan mengangkat (derajat) orang-orang yang beriman di antaramu dan orang-orang yang diberi ilmu beberapa derajat. Dan Allah Mahateliti terhadap apa yang kamu kerjakan.'</em><br>• <strong>Kandungan Utama:</strong> Orang yang beriman sekaligus berilmu memperoleh kedudukan mulia di sisi Allah Swt. dan bermanfaat bagi sesama manusia. Ilmu harus dilandasi iman agar membawa keberkahan.",
+          contoh:
+            "Perhatikan terjemahan kutipan QS. Al-Mujadilah [58]: 11 berikut:<br><em>'Allah akan mengangkat (derajat) orang-orang yang beriman di antaramu dan orang-orang yang diberi ilmu beberapa derajat...'</em><br><br>Berdasarkan terjemahan ayat tersebut, dua syarat utama agar seseorang diangkat derajatnya oleh Allah Swt. adalah...<br><ol class='option-list' type='A'><li>Memiliki harta yang melimpah dan kedudukan tinggi</li><li>Beriman kepada Allah Swt. dan memiliki ilmu pengetahuan</li><li>Rajin bepergian jauh dan pandai berdagang</li><li>Memiliki banyak pengikut dan gemar berdebat</li></ol>",
+          kunci: "B",
+          pembahasan:
+            "QS. Al-Mujadilah [58]: 11 secara tegas menggabungkan dua unsur yang mengangkat derajat manusia, yaitu <strong>iman</strong> (<em>alladzīna āmanū</em>) dan <strong>ilmu pengetahuan</strong> (<em>walladzīna ūtul-'ilma</em>).",
+        },
+        {
+          no: 102,
+          displayNo: "PAI 02",
+          subjectId: "agama",
+          collectionId: "pai-ilmu",
+          materi: "Hadis Menuntut Ilmu",
+          level: "L2",
+          jenis: "Bab 1",
+          bentuk: "PG",
+          tp: "Memahami terjemahan dan kandungan hadis riwayat Muslim tentang kemudahan jalan menuju surga bagi penuntut ilmu",
+          indikator:
+            "Disajikan matan atau terjemahan hadis tentang keutamaan menuntut ilmu, murid dapat menentukan balasan bagi orang yang menempuh jalan untuk mencari ilmu.",
+          penjelasan:
+            "<strong>Hadis Keutamaan Menuntut Ilmu (HR. Muslim):</strong><br><em>'Man salaka ṭarīqan yaltamisu fīhi 'ilman sahhalallāhu lahū bihī ṭarīqan ilal-jannah.'</em><br><strong>Terjemahan:</strong> <em>'Barang siapa menempuh suatu jalan untuk mencari ilmu, maka Allah akan memudahkan baginya jalan menuju surga.'</em><br><br><strong>Hadis Kewajiban Menuntut Ilmu (HR. Ibnu Majah):</strong><br><em>'Ṭalabul-'ilmi farīḍatun 'alā kulli muslim.'</em> — <em>'Menuntut ilmu itu wajib atas setiap muslim.'</em><br><strong>Pesan Utama:</strong> Mencari ilmu bernilai ibadah besar, membuka jalan menuju surga, dan wajib dilakukan sepanjang hayat.",
+          contoh:
+            "Perhatikan potongan hadis riwayat Muslim berikut:<br><em>'Man salaka ṭarīqan yaltamisu fīhi 'ilman sahhalallāhu lahū bihī ṭarīqan ilal-jannah.'</em><br><br>Arti bagian yang bermakna <em>'sahhalallāhu lahū bihī ṭarīqan ilal-jannah'</em> adalah...<br><ol class='option-list' type='A'><li>Allah akan meluaskan rezekinya di dunia</li><li>Allah akan memudahkan baginya jalan menuju surga</li><li>Malaikat akan mencatat seluruh amal kebaikannya</li><li>Ilmunya akan diwariskan kepada anak cucunya</li></ol>",
+          kunci: "B",
+          pembahasan:
+            "Kata <em>sahhalallāhu</em> berarti 'Allah memudahkan', <em>ṭarīqan</em> berarti 'jalan', dan <em>ilal-jannah</em> berarti 'menuju surga'.",
+        },
+        {
+          no: 103,
+          displayNo: "PAI 03",
+          subjectId: "agama",
+          collectionId: "pai-ilmu",
+          materi: "Hukum Mim Sukun",
+          level: "L2",
+          jenis: "Bab 1",
+          bentuk: "PGK",
+          tp: "Mengidentifikasi hukum bacaan Mim Sukun (Ikhfa Syafawi, Idgham Mimi, dan Izhar Syafawi)",
+          indikator:
+            "Disajikan beberapa contoh lafaz Al-Qur'an yang mengandung mim sukun (مْ), murid dapat menentukan jenis hukum bacaan dan cara membacanya dengan tepat.",
+          penjelasan:
+            "<strong>Hukum Bacaan Mim Sukun (مْ) terbagi menjadi 3:</strong><br>1. <strong>Ikhfa Syafawi:</strong> Apabila <strong>مْ</strong> bertemu huruf <strong>ب (Ba)</strong>. Cara membacanya samar-samar di bibir disertai dengung (ghunnah) sepanjang 2 harakat. Contoh: <em>تَرْمِيهِمْ بِحِجَارَةٍ</em> (tarmīhim bihijārah).<br>2. <strong>Idgham Mimi (Idgham Mutamatsilain):</strong> Apabila <strong>مْ</strong> bertemu huruf <strong>م (Mim)</strong>. Cara membacanya meleburkan mim pertama ke mim kedua dengan dengung 2 harakat. Contoh: <em>لَهُمْ مَا يَشَاءُونَ</em> (lahum mā yasyā'ūn).<br>3. <strong>Izhar Syafawi:</strong> Apabila <strong>مْ</strong> bertemu <strong>selain huruf م dan ب</strong> (26 huruf hijaiyah lainnya). Cara membacanya jelas di bibir tanpa dengung. Contoh: <em>أَنْعَمْتَ عَلَيْهِمْ</em> (an'amta 'alaihim).",
+          contoh:
+            "Pilih <strong>dua</strong> pernyataan yang benar mengenai hukum bacaan Mim Sukun (مْ)!<br><ol class='option-list' type='1'><li>Lafaz <em>تَرْمِيهِمْ بِحِجَارَةٍ</em> dibaca Ikhfa Syafawi karena mim sukun bertemu huruf Ba (ب).</li><li>Lafaz <em>لَهُمْ مَا يَشَاءُونَ</em> dibaca Izhar Syafawi secara jelas tanpa dengung.</li><li>Lafaz <em>عَلَيْهِمْ غَيْرِ</em> dibaca Izhar Syafawi karena mim sukun bertemu huruf Ghain (غ).</li><li>Hukum bacaan mim sukun bertemu huruf Mim disebut Ikhfa Haqiqi.</li></ol>",
+          kunci: "Pernyataan 1 dan 3",
+          pembahasan:
+            "Mim sukun + Ba = Ikhfa Syafawi (pernyataan 1 benar). Mim sukun + Ghain (selain Ba dan Mim) = Izhar Syafawi (pernyataan 3 benar). Adapun mim sukun + Mim adalah Idgham Mimi.",
+        },
+        {
+          no: 104,
+          displayNo: "PAI 04",
+          subjectId: "agama",
+          collectionId: "pai-hari-akhir",
+          materi: "Iman kepada Hari Akhir",
+          level: "L1",
+          jenis: "Bab 2",
+          bentuk: "PG",
+          tp: "Membedakan Kiamat Sugra dan Kiamat Kubra beserta dalilnya",
+          indikator:
+            "Disajikan peristiwa atau pengertian kiamat, murid dapat membedakan antara Kiamat Sugra (kecil) dan Kiamat Kubra (besar) dengan benar.",
+          penjelasan:
+            "<strong>Iman kepada Hari Akhir</strong> adalah meyakini dengan sepenuh hati bahwa seluruh alam semesta beserta isinya akan hancur dan berakhir, lalu manusia dibangkitkan untuk mempertanggungjawabkan amalnya.<br>• <strong>Kiamat Sugra (Kiamat Kecil):</strong> Berakhirnya kehidupan sebagian makhluk di dunia, seperti kematian seseorang, gempa bumi, banjir bandang, tsunami, atau gunung meletus.<br>• <strong>Kiamat Kubra (Kiamat Besar):</strong> Hancurnya seluruh alam semesta secara serentak tanpa tersisa setelah Malaikat Israfil meniup sangkakala pertama (dijelaskan dalam QS. Az-Zalzalah dan QS. Al-Qari'ah).",
+          contoh:
+            "Peristiwa berikut yang termasuk contoh <strong>Kiamat Sugra</strong> adalah...<br><ol class='option-list' type='A'><li>Hancurnya seluruh planet dan bintang di alam semesta</li><li>Meninggalnya seseorang akibat sakit atau bencana gempa bumi lokal</li><li>Dibangkitkannya seluruh manusia dari alam kubur secara serentak</li><li>Ditiupnya sangkakala pertama yang membinasakan seluruh makhluk hidup</li></ol>",
+          kunci: "B",
+          pembahasan:
+            "Kematian individu maupun bencana alam lokal merupakan tanda berakhirnya kehidupan sebagian makhluk, sehingga disebut Kiamat Sugra.",
+        },
+        {
+          no: 105,
+          displayNo: "PAI 05",
+          subjectId: "agama",
+          collectionId: "pai-hari-akhir",
+          materi: "Perjalanan Setelah Mati",
+          level: "L2",
+          jenis: "Bab 2",
+          bentuk: "PG",
+          tp: "Mengurutkan tahapan perjalanan manusia setelah kematian menuju surga/neraka",
+          indikator:
+            "Disajikan beberapa fase kehidupan di akhirat secara acak, murid dapat mengurutkan perjalanan manusia setelah meninggal dunia hingga tempat pembalasan akhir.",
+          penjelasan:
+            "<strong>Urutan Perjalanan Setelah Kematian hingga Surga:</strong><br>1. <strong>Alam Barzakh (Alam Kubur):</strong> Alam penantian antara dunia dan akhirat sejak manusia wafat hingga hari kebangkitan (terjadi pertanyaan Malaikat Munkar dan Nakir).<br>2. <strong>Yaumul Ba'ats:</strong> Hari dibangkitkannya seluruh manusia dari alam kubur setelah tiupan sangkakala kedua.<br>3. <strong>Yaumul Mahsyar:</strong> Hari dikumpulkannya seluruh manusia di Padang Mahsyar untuk menunggu perhitungan amal.<br>4. <strong>Yaumul Hisab:</strong> Hari perhitungan seluruh amal baik dan buruk manusia selama di dunia.<br>5. <strong>Yaumul Mizan:</strong> Hari penimbangan amal kebaikan dan keburukan secara adil.<br>6. <strong>Shirath:</strong> Jembatan yang terbentang di atas neraka menuju surga.<br>7. <strong>Yaumul Jaza' (Surga / Neraka):</strong> Hari pembalasan akhir; orang beriman dan beramal saleh masuk <strong>Surga (Al-Jannah)</strong>.",
+          contoh:
+            "Urutan tahapan perjalanan manusia setelah meninggal dunia yang benar adalah...<br><ol class='option-list' type='A'><li>Alam Barzakh → Yaumul Mahsyar → Yaumul Ba'ats → Yaumul Hisab → Surga</li><li>Alam Barzakh → Yaumul Ba'ats → Yaumul Mahsyar → Yaumul Hisab → Yaumul Mizan → Surga</li><li>Yaumul Ba'ats → Alam Barzakh → Yaumul Mizan → Yaumul Hisab → Surga</li><li>Yaumul Hisab → Yaumul Mahsyar → Alam Barzakh → Yaumul Ba'ats → Surga</li></ol>",
+          kunci: "B",
+          pembahasan:
+            "Setelah wafat manusia masuk ke Alam Barzakh, lalu dibangkitkan (Ba'ats), dikumpulkan di Padang Mahsyar (Mahsyar), dihitung amalnya (Hisab), ditimbang (Mizan), melewati Shirath, lalu menerima balasan Surga.",
+        },
+        {
+          no: 106,
+          displayNo: "PAI 06",
+          subjectId: "agama",
+          collectionId: "pai-hari-akhir",
+          materi: "Istilah Hari Akhir",
+          level: "L2",
+          jenis: "Bab 2",
+          bentuk: "BS",
+          tp: "Menjelaskan arti istilah-istilah Hari Akhir (Yaumul Hisab, Yaumul Mizan, Yaumul Jaza', dll.)",
+          indikator:
+            "Disajikan istilah-istilah nama lain Hari Akhir beserta artinya, murid dapat menentukan kesesuaian pasangan istilah tersebut.",
+          penjelasan:
+            "<strong>Istilah-Istilah Penting Hari Akhir:</strong><br>• <strong>Yaumul Qiyamah:</strong> Hari kehancuran alam semesta.<br>• <strong>Yaumul Ba'ats:</strong> Hari kebangkitan dari kubur.<br>• <strong>Yaumul Mahsyar:</strong> Hari berkumpul di Padang Mahsyar.<br>• <strong>Yaumul Hisab:</strong> Hari perhitungan amal.<br>• <strong>Yaumul Mizan:</strong> Hari penimbangan amal.<br>• <strong>Yaumul Jaza':</strong> Hari pembalasan amal.<br>• <strong>Yaumut Taghabun:</strong> Hari ditampakkannya segala kesalahan.<br>• <strong>Yaumul Wa'id:</strong> Hari terlaksananya ancaman.",
+          contoh:
+            "Tentukan <strong>Benar</strong> atau <strong>Salah</strong> pernyataan berikut:<br><em>'Yaumul Mizan adalah hari ditimbangnya seluruh amal kebaikan dan amal keburukan manusia dengan seadil-adilnya, sedangkan Yaumul Ba'ats adalah hari dibangkitkannya manusia dari alam kubur.'</em>",
+          kunci: "BENAR",
+          pembahasan:
+            "<em>Mizan</em> berarti timbangan (hari penimbangan amal), sedangkan <em>Ba'ats</em> berarti kebangkitan (hari kebangkitan dari kubur).",
+        },
+        {
+          no: 107,
+          displayNo: "PAI 07",
+          subjectId: "agama",
+          collectionId: "pai-lingkungan",
+          materi: "QS. Ar-Rum [30]: 41–42",
+          level: "L2",
+          jenis: "Bab 3",
+          bentuk: "PG",
+          tp: "Memahami isi kandungan QS. Ar-Rum [30]: 41–42 tentang kerusakan alam akibat perbuatan manusia",
+          indikator:
+            "Disajikan kutipan atau terjemahan QS. Ar-Rum [30]: 41–42, murid dapat menentukan penyebab utama kerusakan di darat dan di laut berdasarkan ayat tersebut.",
+          penjelasan:
+            "<strong>QS. Ar-Rum [30]: 41:</strong><br><em>'Ẓaharal-fasādu fil-barri wal-baḥri bimā kasabat aidin-nāsi liyużīqahum ba'ḍallażī 'amilū la'allahum yarji'ūn.'</em><br><strong>Terjemahan:</strong> <em>'Telah tampak kerusakan di darat dan di laut disebabkan karena perbuatan tangan manusia; Allah menghendaki agar mereka merasakan sebagian dari (akibat) perbuatan mereka, agar mereka kembali (ke jalan yang benar).'</em><br><br><strong>Kandungan Utama:</strong><br>1. Kerusakan alam (banjir, tanah longsor, pencemaran laut, pemanasan global) terjadi akibat ulah serakah dan lalai manusia sendiri.<br>2. Musibah lingkungan menjadi peringatan agar manusia sadar, bertobat, dan kembali menjaga kelestarian alam.",
+          contoh:
+            "Berdasarkan QS. Ar-Rum [30]: 41, kerusakan yang tampak di daratan dan di lautan disebabkan oleh...<br><ol class='option-list' type='A'><li>Perubahan siklus musim yang terjadi secara alami</li><li>Perbuatan tangan manusia itu sendiri yang merusak alam</li><li>Kurangnya jumlah penduduk di wilayah pesisir</li><li>Terlalu banyaknya hutan lindung di pegunungan</li></ol>",
+          kunci: "B",
+          pembahasan:
+            "Frasa <em>'bimā kasabat aidin-nāsi'</em> dalam QS. Ar-Rum: 41 secara tegas menyatakan bahwa kerusakan disebabkan oleh perbuatan tangan manusia.",
+        },
+        {
+          no: 108,
+          displayNo: "PAI 08",
+          subjectId: "agama",
+          collectionId: "pai-lingkungan",
+          materi: "Dampak Perbuatan Manusia",
+          level: "L3",
+          jenis: "Bab 3",
+          bentuk: "PGK",
+          tp: "Menganalisis dampak perbuatan manusia terhadap lingkungan serta upaya pelestariannya",
+          indikator:
+            "Disajikan studi kasus kerusakan lingkungan, murid dapat menentukan dampak buruk perilaku merusak alam dan sikap cinta lingkungan sebagai khalifah di bumi.",
+          penjelasan:
+            "<strong>Dampak Perbuatan Manusia terhadap Lingkungan:</strong><br>• <strong>Perbuatan Merusak:</strong> Penebangan hutan liar (illegal logging), membuang sampah plastik dan limbah pabrik ke sungai/laut, pembakaran hutan, serta eksploitasi tambang berlebihan.<br>• <strong>Dampaknya:</strong> Banjir bandang, tanah longsor, punahnya biota laut, krisis air bersih, dan udara tercemar.<br>• <strong>Peran Manusia sebagai Khalifah (QS. Al-Baqarah: 30):</strong> Manusia diamanahi Allah Swt. untuk memakmurkan dan merawat bumi, bukan merusaknya (<em>fasad</em>).",
+          contoh:
+            "Pilih <strong>dua</strong> perilaku yang mencerminkan pengamalan cinta lingkungan sesuai kandungan QS. Ar-Rum [30]: 41–42!<br><ol class='option-list' type='1'><li>Melakukan reboisasi dan tidak membuang sampah ke aliran sungai.</li><li>Menggunakan pukat harimau dan bahan peledak agar tangkapan ikan melimpah.</li><li>Menghemat penggunaan air, listrik, dan mengurangi sampah plastik sekali pakai.</li><li>Membuka lahan perkebunan dengan cara membakar hutan agar lebih cepat.</li></ol>",
+          kunci: "Pernyataan 1 dan 3",
+          pembahasan:
+            "Reboisasi, menjaga kebersihan sungai, serta menghemat energi dan mengurangi plastik (1 dan 3) merupakan wujud tanggung jawab manusia merawat bumi.",
+        },
+        {
+          no: 109,
+          displayNo: "PAI 09",
+          subjectId: "agama",
+          collectionId: "pai-lingkungan",
+          materi: "Pelajaran QS. Ar-Rum: 42",
+          level: "L2",
+          jenis: "Bab 3",
+          bentuk: "BS",
+          tp: "Memahami perintah mengadakan perjalanan di muka bumi dalam QS. Ar-Rum [30]: 42",
+          indikator:
+            "Disajikan terjemahan QS. Ar-Rum [30]: 42, murid dapat menentukan hikmah memperhatikan kesudahan umat-umat terdahulu.",
+          penjelasan:
+            "<strong>QS. Ar-Rum [30]: 42:</strong><br><em>'Qul sīrū fil-arḍi fanẓurū kaifa kāna 'āqibatullażīna min qabl, kāna akṡaruhum musyrikīn.'</em><br><strong>Terjemahan:</strong> <em>&ldquo;Katakanlah (Muhammad), &lsquo;Bepergianlah di bumi lalu lihatlah bagaimana kesudahan orang-orang dahulu. Kebanyakan dari mereka adalah orang-orang yang mempersekutukan (Allah).&rsquo;&rdquo;</em><br><strong>Hikmahnya:</strong> Umat terdahulu binasa dan negerinya hancur karena kesombongan, kemusyrikan, dan perilaku merusak di muka bumi.",
+          contoh:
+            "Tentukan <strong>Benar</strong> atau <strong>Salah</strong> pernyataan berikut:<br><em>'QS. Ar-Rum [30]: 42 memerintahkan manusia untuk mempelajari sejarah dan melihat akibat buruk yang menimpa umat terdahulu yang ingkar serta berbuat kerusakan di bumi.'</em>",
+          kunci: "BENAR",
+          pembahasan:
+            "Ayat ke-42 mengajak manusia menelaah jejak peninggalan umat terdahulu agar mengambil pelajaran dan tidak mengulangi kesalahan yang sama.",
+        },
+        {
+          no: 110,
+          displayNo: "PAI 10",
+          subjectId: "agama",
+          collectionId: "pai-qurban",
+          materi: "Penyembelihan Hewan",
+          level: "L1",
+          jenis: "Bab 4",
+          bentuk: "PG",
+          tp: "Menjelaskan rukun dan syarat sah penyembelihan hewan menurut syariat Islam",
+          indikator:
+            "Disajikan ketentuan penyembelihan hewan, murid dapat menentukan syarat orang yang menyembelih, hewan yang disembelih, dan alat penyembelihan.",
+          penjelasan:
+            "<strong>Ketentuan Penyembelihan Hewan Secara Islami:</strong><br>1. <strong>Syarat Penyembelih:</strong> Beragama Islam, berakal sehat, mumayyiz (baligh/sudah dapat membedakan baik dan buruk), serta menyebut nama Allah (<em>Bismillāhi Allāhu Akbar</em>).<br>2. <strong>Syarat Hewan:</strong> Hewan halal dikonsumsi dan masih dalam keadaan hidup saat disembelih (bukan bangkai).<br>3. <strong>Syarat Alat:</strong> Tajam dan dapat melukai (besi, baja, bambu tajam, batu tajam); <strong>dilarang</strong> menggunakan tulang, kuku, atau gigi.<br>4. <strong>Tata Cara:</strong> Memotong saluran pernapasan (<em>hulqum</em>), saluran makanan/kerongkongan (<em>mari'</em>), dan dua urat nadi leher (<em>wadajain</em>) sekaligus dengan cepat agar tidak menyiksa hewan.",
+          contoh:
+            "Alat penyembelihan hewan berikut yang <strong>tidak diperbolehkan</strong> menurut syariat Islam adalah...<br><ol class='option-list' type='A'><li>Pisau baja yang diasah tajam</li><li>Golok besi yang bersih dan tajam</li><li>Tulang hewan yang diruncingkan atau kuku</li><li>Sembilu bambu yang sangat tajam</li></ol>",
+          kunci: "C",
+          pembahasan:
+            "Berdasarkan hadis Nabi saw., segala benda tajam yang mengalirkan darah boleh dipakai menyembelih kecuali <strong>kuku dan tulang</strong> (termasuk gigi).",
+        },
+        {
+          no: 111,
+          displayNo: "PAI 11",
+          subjectId: "agama",
+          collectionId: "pai-qurban",
+          materi: "Ibadah Qurban",
+          level: "L2",
+          jenis: "Bab 4",
+          bentuk: "PG",
+          tp: "Menjelaskan hukum, waktu pelaksanaan, jenis hewan, dan pembagian daging Qurban",
+          indikator:
+            "Disajikan ilustrasi pelaksanaan ibadah qurban, murid dapat menentukan waktu penyembelihan, syarat umur hewan, atau ketentuan pembagian daging qurban.",
+          penjelasan:
+            "<strong>Ketentuan Ibadah Qurban:</strong><br>• <strong>Hukum:</strong> Sunah Muakkad (sunah yang sangat dianjurkan bagi muslim yang mampu).<br>• <strong>Waktu Penyembelihan:</strong> Setelah salat Iduladha tanggal <strong>10 Zulhijah</strong> hingga terbenam matahari pada akhir Hari Tasyrik (<strong>11, 12, dan 13 Zulhijah</strong>).<br>• <strong>Jenis &amp; Umur Hewan:</strong><br>  - Domba/biri-biri: minimal umur 1 tahun (atau sudah berganti gigi).<br>  - Kambing kacang: minimal umur 2 tahun.<br>  - Sapi/kerbau: minimal umur 2 tahun (untuk maksimal 7 orang).<br>  - Unta: minimal umur 5 tahun (untuk maksimal 10 orang).<br>• <strong>Pembagian Daging:</strong> 1/3 untuk yang berqurban, 1/3 disedekahkan kepada fakir miskin, dan 1/3 dihadiahkan kepada kerabat/tetangga.",
+          contoh:
+            "Batas akhir waktu penyembelihan hewan qurban adalah sampai terbenamnya matahari pada tanggal...<br><ol class='option-list' type='A'><li>10 Zulhijah</li><li>11 Zulhijah</li><li>13 Zulhijah</li><li>15 Zulhijah</li></ol>",
+          kunci: "C",
+          pembahasan:
+            "Waktu penyembelihan qurban berlangsung selama 4 hari, yaitu tanggal 10 Zulhijah (setelah salat Id) ditambah tiga hari Tasyrik (11, 12, dan 13 Zulhijah).",
+        },
+        {
+          no: 112,
+          displayNo: "PAI 12",
+          subjectId: "agama",
+          collectionId: "pai-qurban",
+          materi: "Ibadah Aqiqah",
+          level: "L2",
+          jenis: "Bab 4",
+          bentuk: "PGK",
+          tp: "Membedakan ketentuan ibadah Qurban dan Aqiqah",
+          indikator:
+            "Disajikan beberapa pernyataan tentang Aqiqah dan Qurban, murid dapat menentukan perbedaan jumlah hewan serta cara pembagian dagingnya dengan tepat.",
+          penjelasan:
+            "<strong>Ketentuan Ibadah Aqiqah &amp; Perbedaannya dengan Qurban:</strong><br>• <strong>Pengertian:</strong> Penyembelihan hewan sebagai bentuk rasa syukur atas kelahiran anak.<br>• <strong>Waktu Utama:</strong> Hari ke-7 setelah kelahiran anak (jika belum mampu, boleh hari ke-14, ke-21, atau kapan saja sebelum anak baligh).<br>• <strong>Jumlah Hewan:</strong> <strong>2 ekor kambing/domba</strong> untuk anak laki-laki, dan <strong>1 ekor kambing/domba</strong> untuk anak perempuan.<br>• <strong>Cara Pembagian Daging:</strong> Daging aqiqah sunah dibagikan dalam keadaan <strong>sudah dimasak</strong> (matang), sedangkan daging qurban dibagikan dalam keadaan <strong>mentah</strong>.",
+          contoh:
+            "Pilih <strong>dua</strong> pernyataan yang membedakan ibadah Aqiqah dengan Qurban!<br><ol class='option-list' type='1'><li>Aqiqah untuk anak laki-laki berjumlah 2 ekor kambing dan anak perempuan 1 ekor kambing.</li><li>Daging aqiqah dianjurkan dibagikan dalam keadaan sudah dimasak, sedangkan daging qurban dibagikan mentah.</li><li>Aqiqah dilaksanakan setiap tahun pada tanggal 10 hingga 13 Zulhijah.</li><li>Satu ekor sapi boleh digunakan untuk aqiqah 7 orang anak sekaligus.</li></ol>",
+          kunci: "Pernyataan 1 dan 2",
+          pembahasan:
+            "Aqiqah dilaksanakan sekali seumur hidup (utama hari ke-7 kelahiran) dengan 2 kambing untuk laki-laki dan 1 kambing untuk perempuan, dan dagingnya dibagikan matang (pernyataan 1 dan 2 benar).",
+        },
+        {
+          no: 113,
+          displayNo: "PAI 13",
+          subjectId: "agama",
+          collectionId: "pai-nusantara",
+          materi: "Teori Gujarat & Makkah",
+          level: "L1",
+          jenis: "Bab 5",
+          bentuk: "PG",
+          tp: "Menjelaskan teori masuknya Islam ke Nusantara (Teori Gujarat dan Teori Makkah/Arab)",
+          indikator:
+            "Disajikan bukti sejarah masuknya Islam ke Indonesia, murid dapat mengidentifikasi tokoh pendukung dan isi dari Teori Gujarat maupun Teori Makkah.",
+          penjelasan:
+            "<strong>1. Teori Gujarat (India):</strong><br>• <strong>Tokoh:</strong> Snouck Hurgronje, J. Pijnapel, W.F. Stutterheim.<br>• <strong>Isi &amp; Bukti:</strong> Islam masuk ke Nusantara pada abad ke-13 M melalui pedagang Gujarat (India). Buktinya berupa batu nisan Sultan Malik al-Saleh (Samudra Pasai) yang bercorak Gujarat serta catatan Marcopolo tahun 1292 M.<br><br><strong>2. Teori Makkah (Arab):</strong><br>• <strong>Tokoh:</strong> Buya Hamka, J.C. van Leur, T.W. Arnold.<br>• <strong>Isi &amp; Bukti:</strong> Islam masuk langsung dari Arab (Makkah/Madinah) sejak abad ke-7 M (masa Khulafaur Rasyidin/Dinasti Umayyah). Buktinya: perkampungan Arab di Barus (Pantai Barat Sumatra) tahun 674 M, gelar <em>Al-Malik</em> pada raja Samudra Pasai, serta dominasi mazhab Syafi'i yang sama dengan di Makkah.",
+          contoh:
+            "Teori yang menyatakan bahwa Islam masuk ke Nusantara langsung dari Arab sejak abad ke-7 M dengan bukti adanya perkampungan Arab di Barus dan penggunaan gelar <em>Al-Malik</em> dikemukakan oleh Buya Hamka dalam...<br><ol class='option-list' type='A'><li>Teori Gujarat</li><li>Teori Makkah</li><li>Teori Persia</li><li>Teori Tiongkok</li></ol>",
+          kunci: "B",
+          pembahasan:
+            "Buya Hamka adalah tokoh utama pendukung <strong>Teori Makkah (Arab)</strong> yang membuktikan Islam datang langsung dari Arab pada abad ke-7 M.",
+        },
+        {
+          no: 114,
+          displayNo: "PAI 14",
+          subjectId: "agama",
+          collectionId: "pai-nusantara",
+          materi: "Teori Persia & Tiongkok",
+          level: "L2",
+          jenis: "Bab 5",
+          bentuk: "PG",
+          tp: "Menjelaskan bukti sejarah Teori Persia dan Teori Tiongkok dalam penyebaran Islam di Nusantara",
+          indikator:
+            "Disajikan tradisi budaya atau bukti sejarah di Indonesia, murid dapat menghubungkannya dengan Teori Persia atau Teori Tiongkok.",
+          penjelasan:
+            "<strong>3. Teori Persia (Iran):</strong><br>• <strong>Tokoh:</strong> P.A. Hoesein Djajadiningrat.<br>• <strong>Isi &amp; Bukti:</strong> Islam masuk pada abad ke-13 M dibawa pedagang asal Persia. Buktinya: kesamaan budaya seperti peringatan <strong>10 Muharam (Asyura/Tabot)</strong> di Bengkulu dan Sumatra Barat, kesamaan ajaran sufi Syekh Siti Jenar dengan Al-Hallaj, serta istilah ejaan huruf Arab (<em>jabar, jer, pees</em>).<br><br><strong>4. Teori Tiongkok (Cina):</strong><br>• <strong>Tokoh:</strong> Slamet Muljana, Sumanto Al Qurtuby.<br>• <strong>Isi &amp; Bukti:</strong> Perantau Muslim Tiongkok berperan dalam penyebaran Islam di Jawa pada abad ke-15 M. Buktinya: Raden Patah (pendiri Kesultanan Demak) keturunan Tiongkok, masjid-masjid tua berarsitektur Tiongkok (Masjid Agung Demak, Masjid Menara Kudus), serta catatan Kronik Klenteng Sam Po Kong.",
+          contoh:
+            "Tradisi peringatan 10 Muharam atau upacara <em>Tabot</em> di Bengkulu dan Sumatra Barat merupakan salah satu bukti pendukung teori masuknya Islam ke Nusantara, yaitu...<br><ol class='option-list' type='A'><li>Teori Gujarat</li><li>Teori Persia</li><li>Teori Makkah</li><li>Teori Maritim</li></ol>",
+          kunci: "B",
+          pembahasan:
+            "Peringatan 10 Muharam (Tabot) merupakan tradisi budaya yang berasal dari Persia, sebagaimana dikemukakan oleh Hoesein Djajadiningrat dalam <strong>Teori Persia</strong>.",
+        },
+        {
+          no: 115,
+          displayNo: "PAI 15",
+          subjectId: "agama",
+          collectionId: "pai-nusantara",
+          materi: "Saluran Penyebaran Islam",
+          level: "L2",
+          jenis: "Bab 5",
+          bentuk: "PGK",
+          tp: "Menganalisis faktor penyebab Islam mudah diterima oleh masyarakat Nusantara",
+          indikator:
+            "Disajikan cara-cara dakwah Islam di Nusantara, murid dapat menentukan alasan Islam berkembang pesat secara damai di Indonesia.",
+          penjelasan:
+            "<strong>Saluran Penyebaran Islam di Nusantara:</strong> Perdagangan, perkawinan, pendidikan (pesantren), tasawuf, kesenian (wayang kulit oleh Sunan Kalijaga, gamelan), dan politik.<br><strong>Alasan Islam Mudah Diterima:</strong><br>1. Syarat masuk Islam sangat mudah (cukup mengucapkan dua kalimat syahadat).<br>2. Upacara keagamaannya sederhana dan tidak membebani biaya.<br>3. Islam tidak mengenal sistem kasta sehingga semua manusia setara di hadapan Allah.<br>4. Penyebarannya dilakukan secara damai melalui akulturasi budaya lokal tanpa paksaan.",
+          contoh:
+            "Pilih <strong>dua</strong> faktor utama yang menyebabkan agama Islam mudah diterima dan berkembang pesat di Nusantara!<br><ol class='option-list' type='1'><li>Islam tidak mengenal sistem kasta sehingga menjunjung tinggi kesetaraan derajat manusia.</li><li>Penyebaran Islam dilakukan melalui peperangan besar dan penaklukan paksa.</li><li>Dakwah dilakukan secara damai melalui perdagangan, perkawinan, dan akulturasi seni budaya.</li><li>Syarat masuk Islam mewajibkan upacara adat yang rumit dan mahal.</li></ol>",
+          kunci: "Pernyataan 1 dan 3",
+          pembahasan:
+            "Tidak adanya sistem kasta (pernyataan 1) serta pendekatan dakwah yang damai dan menyatu dengan budaya lokal (pernyataan 3) membuat masyarakat Nusantara tertarik memeluk Islam.",
+        },
+        {
+          no: 1,
+          subjectId: "indonesia",
+          materi: "Teks Diskusi",
+          level: "L2",
+          jenis: "Grup",
+          bentuk: "PG",
+          tp: "Menentukan ide pokok pada teks diskusi",
+          indikator:
+            "Disajikan teks diskusi sebanyak 200–250 kata, murid dapat menentukan ide pokok dari salah satu paragraf teks diskusi tersebut dengan tepat.",
+          penjelasan:
+            "<strong>Ide pokok</strong> adalah gagasan utama atau inti pembicaraan yang menjadi dasar pengembangan sebuah paragraf. Ide pokok terdapat di dalam <em>kalimat utama</em> (dapat berada di awal/deduktif, di akhir/induktif, atau campuran) dan bersifat umum, sedangkan kalimat lainnya berfungsi sebagai penjelas.",
+          contoh:
+            "Perhatikan paragraf (2) pada stimulus di atas! Ide pokok paragraf tersebut adalah...<br><ol class='option-list' type='A'><li>Survei literasi digital pendidikan tahun 2026 melibatkan siswa SMP.</li><li>Manfaat kecerdasan buatan sebagai tutor pribadi bagi pelajar.</li><li>Siswa tidak perlu lagi menunggu jadwal bimbingan di luar sekolah.</li><li>Sebanyak 68% siswa menyukai asisten virtual di sekolah.</li></ol>",
+          kunci: "B",
+          pembahasan:
+            "Kalimat utama berada di awal paragraf: <em>'Kelompok yang mendukung berpendapat bahwa AI berfungsi sebagai tutor pribadi yang inklusif.'</em> Kalimat kedua dan ketiga hanya berupa rincian data survei dan contoh manfaatnya. Dengan demikian, inti paragrafnya adalah manfaat AI sebagai tutor pribadi.",
+        },
+        {
+          no: 2,
+          subjectId: "indonesia",
+          materi: "Teks Diskusi",
+          level: "L3",
+          jenis: "Grup",
+          bentuk: "PG",
+          tp: "Menentukan ide pendukung pada teks diskusi",
+          indikator:
+            "Disajikan teks diskusi sebanyak 200–250 kata, murid dapat menentukan ide pendukung dari salah satu paragraf teks diskusi tersebut dengan tepat.",
+          penjelasan:
+            "<strong>Ide pendukung (gagasan penjelas)</strong> adalah informasi tambahan yang menjelaskan, merinci, memberi contoh, atau membuktikan kebenaran ide pokok. Ciri utamanya bersifat khusus dan tidak dapat berdiri sendiri tanpa kalimat utama.",
+          contoh:
+            "Ide pendukung yang sesuai dengan isi paragraf (3) pada stimulus adalah...<br><ol class='option-list' type='A'><li>Sekolah wajib melarang seluruh penggunaan perangkat AI di kelas.</li><li>Kebiasaan menyalin jawaban instan menurunkan kemampuan analisis siswa.</li><li>AI membantu guru memeriksa tugas siswa secara seragam.</li><li>Kelompok penentang menilai AI mempercepat proses belajar mandiri.</li></ol>",
+          kunci: "B",
+          pembahasan:
+            "Ide pokok paragraf (3) adalah potensi AI menumpulkan daya nalar kritis. Rincian atau ide pendukungnya dijelaskan pada kalimat kedua, yaitu kebiasaan menyalin jawaban instan dapat menurunkan kemampuan menganalisis masalah dan menyusun argumen orisinal.",
+        },
+        {
+          no: 3,
+          subjectId: "indonesia",
+          materi: "Teks Diskusi",
+          level: "L3",
+          jenis: "Grup",
+          bentuk: "PG",
+          tp: "Menentukan simpulan pada teks diskusi",
+          indikator:
+            "Disajikan teks diskusi sebanyak 200–250 kata, murid dapat menentukan simpulan dari salah satu paragraf teks diskusi tersebut dengan tepat.",
+          penjelasan:
+            "<strong>Simpulan paragraf</strong> adalah inti sari akhir yang merangkum keseluruhan isi paragraf secara logis. Simpulan tidak boleh menyimpang dari data dalam paragraf dan sering ditandai oleh kata penghubung seperti <em>jadi, dengan demikian,</em> atau <em>oleh karena itu</em>.",
+          contoh:
+            "Simpulan yang tepat berdasarkan paragraf (4) pada stimulus adalah...<br><ol class='option-list' type='A'><li>Penggunaan AI harus dilarang total demi menjaga kejujuran akademik.</li><li>Verifikasi fakta tidak diperlukan apabila siswa sudah berpikir mandiri.</li><li>Pengaturan etika penggunaan AI lebih tepat daripada pelarangan total agar tetap mencerdaskan siswa.</li><li>Sekolah tidak memiliki kewenangan mengatur pemanfaatan teknologi di rumah.</li></ol>",
+          kunci: "C",
+          pembahasan:
+            "Paragraf (4) menekankan dua hal utama: tidak melarang secara mutlak (melainkan menyusun pedoman etika) serta melatih siswa memverifikasi fakta agar teknologi tetap mencerdaskan. Pilihan C merangkum kedua gagasan tersebut secara utuh.",
+        },
+        {
+          no: 4,
+          subjectId: "indonesia",
+          materi: "Teks Diskusi",
+          level: "L1",
+          jenis: "Tunggal",
+          bentuk: "PG",
+          tp: "Menentukan istilah teknis pada teks diskusi",
+          indikator:
+            "Disajikan teks diskusi sebanyak 200–250 kata, murid dapat menentukan istilah teknis dari salah satu paragraf teks diskusi tersebut dengan tepat.",
+          penjelasan:
+            "<strong>Istilah teknis</strong> adalah kata atau gabungan kata yang memiliki makna khusus dalam bidang ilmu atau keahlian tertentu (misalnya bidang teknologi, kesehatan, ekonomi, atau lingkungan).",
+          contoh:
+            "Istilah teknis dalam bidang teknologi informasi yang terdapat pada paragraf (1) dan (2) stimulus adalah...<br><ol class='option-list' type='A'><li>pelajar dan sekolah</li><li>kecerdasan buatan dan asisten virtual</li><li>hitungan detik dan jadwal bimbingan</li><li>proses belajar dan pendapat</li></ol>",
+          kunci: "B",
+          pembahasan:
+            "<em>Kecerdasan buatan (AI)</em> dan <em>asisten virtual</em> merupakan kosakata khusus yang berasal dari bidang ilmu komputer dan teknologi digital, sedangkan pilihan lain merupakan kosakata umum sehari-hari.",
+        },
+        {
+          no: 5,
+          subjectId: "indonesia",
+          materi: "Teks Diskusi",
+          level: "L2",
+          jenis: "Tunggal",
+          bentuk: "PG",
+          tp: "Menentukan pernyataan yang sesuai berdasarkan teks diskusi",
+          indikator:
+            "Disajikan teks diskusi sebanyak 200–250 kata, murid dapat menentukan pernyataan yang tepat berdasarkan teks diskusi.",
+          penjelasan:
+            "<strong>Pernyataan yang sesuai</strong> adalah pernyataan yang isinya selaras dengan informasi tersurat (tertulis langsung) maupun tersirat dalam bacaan. Waspadai pengecoh yang mengubah kata <em>sebagian</em> menjadi <em>semua</em> atau membalikkan fakta.",
+          contoh:
+            "Pernyataan yang sesuai dengan isi teks stimulus di atas adalah...<br><ol class='option-list' type='A'><li>Semua guru melarang siswa menggunakan teknologi digital di kelas.</li><li>Lebih dari separuh responden survei merasa terbantu memahami konsep sulit dengan asisten virtual.</li><li>Kelompok pendukung menyarankan agar siswa menyalin jawaban secara instan.</li><li>Sekolah telah menerbitkan larangan mutlak penggunaan AI sejak tahun lalu.</li></ol>",
+          kunci: "B",
+          pembahasan:
+            "Pada paragraf (2) tertulis <em>'sebanyak 68% siswa merasa lebih cepat memahami konsep sulit ketika berdiskusi dengan asisten virtual'</em>. Angka 68% memiliki makna yang sepadan dengan lebih dari separuh (>50%).",
+        },
+        {
+          no: 6,
+          subjectId: "indonesia",
+          materi: "Teks Diskusi",
+          level: "L1",
+          jenis: "Tunggal",
+          bentuk: "BS",
+          tp: "Menentukan kalimat fakta pada teks diskusi",
+          indikator:
+            "Disajikan teks diskusi sebanyak 200–250 kata, murid dapat menentukan kalimat fakta pada teks diskusi tersebut dengan tepat.",
+          penjelasan:
+            "<strong>Kalimat fakta</strong> adalah kalimat yang berisi peristiwa nyata, data terukur (angka, tanggal, tempat), atau keadaan yang telah terjadi dan dapat dibuktikan kebenarannya secara objektif.",
+          contoh:
+            "Tentukan <strong>Benar</strong> atau <strong>Salah</strong> bahwa kalimat berikut merupakan kalimat fakta dalam teks:<br><em>'Menurut survei literasi digital pendidikan tahun 2026, sebanyak 68% siswa merasa lebih cepat memahami konsep sulit ketika berdiskusi dengan asisten virtual.'</em>",
+          kunci: "BENAR",
+          pembahasan:
+            "Kalimat tersebut memuat sumber data yang jelas (survei literasi digital pendidikan tahun 2026) serta angka persentase spesifik (68%), sehingga dapat diverifikasi kebenarannya secara objektif.",
+        },
+        {
+          no: 7,
+          subjectId: "indonesia",
+          materi: "Teks Diskusi",
+          level: "L2",
+          jenis: "Tunggal",
+          bentuk: "BS",
+          tp: "Menentukan kalimat opini pada teks diskusi",
+          indikator:
+            "Disajikan teks diskusi sebanyak 200–250 kata, murid dapat menentukan kalimat opini pada teks diskusi tersebut dengan tepat.",
+          penjelasan:
+            "<strong>Kalimat opini</strong> adalah pendapat, penilaian, saran, atau pandangan subjektif seseorang atau kelompok yang belum tentu disetujui semua pihak. Kalimat ini sering ditandai kata <em>menurut, sebaiknya, menilai, berpendapat,</em> atau <em>berpotensi</em>.",
+          contoh:
+            "Tentukan <strong>Benar</strong> atau <strong>Salah</strong> bahwa kalimat berikut merupakan kalimat opini:<br><em>'Oleh karena itu, sekolah sebaiknya tidak melarang penggunaan AI secara mutlak, melainkan menyusun pedoman etika pemanfaatannya.'</em>",
+          kunci: "BENAR",
+          pembahasan:
+            "Penggunaan kata <em>'sebaiknya'</em> menunjukkan saran atau pandangan subjektif penulis yang bersifat anjuran, bukan peristiwa yang sudah terbukti terjadi.",
+        },
+        {
+          no: 8,
+          subjectId: "indonesia",
+          materi: "Teks Diskusi",
+          level: "L2",
+          jenis: "Tunggal",
+          bentuk: "PGK",
+          tp: "Menentukan kalimat asumsi pada teks diskusi",
+          indikator:
+            "Disajikan teks diskusi sebanyak 200–250 kata, murid dapat menentukan dua kalimat asumsi pada teks diskusi tersebut dengan tepat.",
+          penjelasan:
+            "<strong>Kalimat asumsi</strong> adalah dugaan atau perkiraan yang dianggap benar sebagai landasan berpikir sebelum ada pembuktian langsung. Biasanya ditandai kata <em>menduga, diperkirakan, berpotensi,</em> atau pola <em>apabila/jika..., maka...</em>.",
+          contoh:
+            "Pilih <strong>dua</strong> kalimat yang mengandung asumsi berdasarkan teks stimulus!<br><ol class='option-list' type='1'><li>Penggunaan AI generatif di kalangan pelajar SMP semakin meluas.</li><li>Ketergantungan pada AI berpotensi menumpulkan daya nalar kritis siswa.</li><li>Beberapa guru menduga meningkatnya keseragaman tugas disebabkan oleh alat pembuat teks otomatis.</li><li>Survei literasi digital dilaksanakan pada tahun 2026.</li></ol>",
+          kunci: "Pernyataan 2 dan 3",
+          pembahasan:
+            "Nomor (2) menggunakan kata <em>'berpotensi'</em> (prediksi atau dugaan dampak), dan nomor (3) menggunakan kata <em>'menduga'</em> (anggapan guru yang belum dibuktikan secara menyeluruh).",
+        },
+        {
+          no: 9,
+          subjectId: "indonesia",
+          materi: "Teks Diskusi",
+          level: "L3",
+          jenis: "Grup",
+          bentuk: "PGK",
+          tp: "Menentukan persamaan informasi pada teks diskusi",
+          indikator:
+            "Disajikan teks diskusi sebanyak 200–250 kata, murid dapat menentukan dua persamaan informasi pada teks diskusi.",
+          penjelasan:
+            "<strong>Persamaan informasi</strong> dalam teks diskusi ditemukan dengan membandingkan dua paragraf atau dua sudut pandang (pro dan kontra) untuk melihat titik temu atau topik yang sama-sama dibahas.",
+          contoh:
+            "Pilih <strong>dua</strong> persamaan informasi antara paragraf (2) dan paragraf (3) pada stimulus!<br><ol class='option-list' type='1'><li>Keduanya membahas dampak penggunaan AI terhadap proses belajar siswa.</li><li>Keduanya menyajikan data persentase hasil survei nasional.</li><li>Keduanya menyoroti kebiasaan siswa dalam mengerjakan tugas atau memahami materi.</li><li>Keduanya menyarankan pelarangan total perangkat digital di sekolah.</li></ol>",
+          kunci: "Pernyataan 1 dan 3",
+          pembahasan:
+            "Baik pihak pendukung (paragraf 2) maupun penentang (paragraf 3) sama-sama membahas dampak AI terhadap aktivitas belajar siswa (memahami konsep vs mengerjakan tugas dan menganalisis).",
+        },
+        {
+          no: 10,
+          subjectId: "indonesia",
+          materi: "Teks Diskusi",
+          level: "L3",
+          jenis: "Grup",
+          bentuk: "PGK",
+          tp: "Menentukan perbedaan pada teks diskusi",
+          indikator:
+            "Disajikan teks diskusi sebanyak 200–250 kata, murid dapat menentukan perbedaan pada teks diskusi.",
+          penjelasan:
+            "<strong>Perbedaan informasi</strong> terletak pada sudut pandang, alasan, serta dampak yang dikemukakan oleh masing-masing pihak (misalnya manfaat dibandingkan dengan kerugian).",
+          contoh:
+            "Pilih <strong>dua</strong> perbedaan sudut pandang antara paragraf (2) dan paragraf (3)!<br><ol class='option-list' type='1'><li>Paragraf (2) menyoroti kecepatan umpan balik, sedangkan paragraf (3) menyoroti risiko menurunnya daya nalar kritis.</li><li>Paragraf (2) membahas pelajar SMA, sedangkan paragraf (3) membahas pelajar SMP.</li><li>Paragraf (2) memandang AI sebagai alat bantu inklusif, sedangkan paragraf (3) menilainya pemicu ketergantungan instan.</li><li>Paragraf (2) berisi simpulan akhir, sedangkan paragraf (3) berisi pengenalan isu.</li></ol>",
+          kunci: "Pernyataan 1 dan 3",
+          pembahasan:
+            "Paragraf (2) menekankan sisi positif (umpan balik instan dan tutor inklusif), sementara paragraf (3) menekankan sisi negatif (ketergantungan dan turunnya daya nalar kritis).",
+        },
+        {
+          no: 11,
+          subjectId: "indonesia",
+          materi: "Teks Diskusi",
+          level: "L3",
+          jenis: "Grup",
+          bentuk: "PG",
+          tp: "Menentukan isu pada teks diskusi",
+          indikator:
+            "Disajikan teks diskusi sebanyak 200–250 kata, murid dapat menentukan isu pada salah satu paragraf.",
+          penjelasan:
+            "<strong>Isu (masalah)</strong> adalah bagian struktur pertama teks diskusi (biasanya di paragraf 1) yang memperkenalkan topik hangat yang masih diperdebatkan dan mengundang dua pendapat berbeda (pro dan kontra).",
+          contoh:
+            "Isu utama yang diangkat pada paragraf (1) teks stimulus adalah...<br><ol class='option-list' type='A'><li>Cara membuat aplikasi kecerdasan buatan untuk siswa SMP.</li><li>Batas wajar pemanfaatan AI generatif dalam proses belajar mandiri pelajar.</li><li>Penurunan nilai ujian siswa akibat penggunaan internet.</li><li>Kewajiban sekolah menyediakan asisten virtual bagi setiap murid.</li></ol>",
+          kunci: "B",
+          pembahasan:
+            "Kalimat terakhir paragraf (1) secara eksplisit menyatakan masalah yang diperdebatkan: <em>'kehadirannya memicu perdebatan mengenai batas wajar pemanfaatan teknologi dalam proses belajar mandiri.'</em>",
+        },
+        {
+          no: 12,
+          subjectId: "indonesia",
+          materi: "Teks Diskusi",
+          level: "L3",
+          jenis: "Tunggal",
+          bentuk: "PG",
+          tp: "Menentukan argumen pro pada teks diskusi",
+          indikator:
+            "Disajikan teks diskusi sebanyak 200–250 kata, murid dapat menentukan argumen pro pada salah satu paragraf.",
+          penjelasan:
+            "<strong>Argumen pro (mendukung)</strong> adalah alasan, bukti, atau pendapat yang menyetujui dan mendukung isu yang sedang dibahas.",
+          contoh:
+            "Argumen pro yang dikemukakan pada paragraf (2) teks stimulus adalah...<br><ol class='option-list' type='A'><li>AI membuat tugas-tugas siswa menjadi seragam.</li><li>AI membantu siswa mendapatkan umpan balik instan tanpa menunggu jadwal bimbingan luar sekolah.</li><li>Siswa menjadi malas membaca buku pelajaran di perpustakaan.</li><li>Guru kesulitan menilai keaslian tulisan murid.</li></ol>",
+          kunci: "B",
+          pembahasan:
+            "Paragraf (2) diawali frasa <em>'Kelompok yang mendukung berpendapat...'</em> dan menjelaskan alasan dukungannya, yaitu umpan balik instan sebagai tutor pribadi.",
+        },
+        {
+          no: 13,
+          subjectId: "indonesia",
+          materi: "Teks Diskusi",
+          level: "L3",
+          jenis: "Tunggal",
+          bentuk: "PG",
+          tp: "Menentukan argumen kontra pada teks diskusi",
+          indikator:
+            "Disajikan teks diskusi sebanyak 200–250 kata, murid dapat menentukan argumen kontra pada salah satu paragraf.",
+          penjelasan:
+            "<strong>Argumen kontra (menentang)</strong> adalah alasan, bukti, atau sanggahan yang menolak, mengkritisi, atau menunjukkan dampak buruk dari isu yang dibahas.",
+          contoh:
+            "Argumen kontra yang terdapat pada paragraf (3) adalah...<br><ol class='option-list' type='A'><li>Asisten virtual mempercepat pemahaman konsep yang sulit.</li><li>Ketergantungan pada AI menurunkan kemampuan analisis dan penyusunan argumen orisinal.</li><li>Pelajar mampu memverifikasi fakta secara mandiri dengan bantuan AI.</li><li>Sekolah perlu menyusun pedoman etika digital.</li></ol>",
+          kunci: "B",
+          pembahasan:
+            "Paragraf (3) diawali kata hubung pertentangan <em>'Sebaliknya, kelompok penentang menilai...'</em> dengan alasan bahwa jawaban instan menurunkan daya analisis dan orisinalitas argumen.",
+        },
+        {
+          no: 14,
+          subjectId: "indonesia",
+          materi: "Teks Diskusi",
+          level: "L3",
+          jenis: "Tunggal",
+          bentuk: "PG",
+          tp: "Menentukan simpulan pada teks diskusi",
+          indikator:
+            "Disajikan teks diskusi sebanyak 200–250 kata, murid dapat menentukan simpulan pada teks diskusi.",
+          penjelasan:
+            "<strong>Simpulan/Saran (Resolusi)</strong> merupakan struktur penutup teks diskusi yang berisi jalan tengah, rekomendasi bijak, atau sintesis setelah mempertimbangkan argumen pro dan kontra.",
+          contoh:
+            "Jalan tengah atau simpulan keseluruhan teks diskusi tersebut adalah...<br><ol class='option-list' type='A'><li>Menghapus seluruh penggunaan teknologi digital di lingkungan SMP.</li><li>Membebaskan siswa menyalin seluruh jawaban AI tanpa pengawasan.</li><li>Menyusun pedoman etika penggunaan AI dan melatih verifikasi fakta agar tetap mengutamakan pemikiran mandiri.</li><li>Mengganti peran guru di kelas dengan asisten virtual.</li></ol>",
+          kunci: "C",
+          pembahasan:
+            "Paragraf (4) memberikan jalan tengah antara pihak pro dan kontra: tidak melarang mutlak, tetapi mengatur lewat pedoman etika serta melatih verifikasi fakta.",
+        },
+        {
+          no: 15,
+          subjectId: "indonesia",
+          materi: "Teks Diskusi",
+          level: "L2",
+          jenis: "Grup",
+          bentuk: "PG",
+          tp: "Menentukan istilah umum pada teks diskusi",
+          indikator:
+            "Disajikan teks diskusi sebanyak 200–250 kata, murid dapat menentukan istilah teknis/umum yang terdapat pada salah satu paragraf teks diskusi.",
+          penjelasan:
+            "<strong>Istilah umum (kata umum/hipernim)</strong> adalah kosakata yang memiliki cakupan makna luas dan digunakan secara luas dalam komunikasi sehari-hari oleh masyarakat umum (misalnya: <em>teknologi, pelajar, sekolah, masalah</em>), berbeda dengan istilah khusus atau teknis yang sempit.",
+          contoh:
+            "Kata umum yang mencakup berbagai perangkat atau sistem seperti kecerdasan buatan dan asisten virtual pada paragraf (1) adalah...<br><ol class='option-list' type='A'><li>teknologi</li><li>survei</li><li>argumen</li><li>etika</li></ol>",
+          kunci: "A",
+          pembahasan:
+            "Kata <em>teknologi</em> merupakan kata umum (hipernim) yang maknanya luas dan melingkupi berbagai jenis inovasi khusus seperti AI generatif maupun asisten virtual.",
+        },
+        {
+          no: 16,
+          subjectId: "indonesia",
+          materi: "Teks Diskusi",
+          level: "L2",
+          jenis: "Tunggal",
+          bentuk: "BS",
+          tp: "Menentukan kata modalitas pada teks diskusi",
+          indikator:
+            "Disajikan teks diskusi sebanyak 200–250 kata, murid dapat menentukan kata modalitas yang terdapat pada salah satu paragraf teks diskusi.",
+          penjelasan:
+            "<strong>Kata modalitas</strong> adalah kata yang menyatakan sikap pembicara atau penulis terhadap suatu pernyataan, seperti kemungkinan, keharusan, keraguan, atau anjuran. Contohnya antara lain <em>harus, wajib, sebaiknya, perlu, dapat, mungkin,</em> dan <em>akan</em>.",
+          contoh:
+            "Tentukan <strong>Benar</strong> atau <strong>Salah</strong> pernyataan berikut:<br>Pada kalimat <em>'Pelajar <u>harus</u> dilatih untuk memverifikasi fakta...'</em>, kata yang digarisbawahi termasuk kata modalitas keharusan.",
+          kunci: "BENAR",
+          pembahasan:
+            "Kata <em>harus</em> merupakan modalitas deontik yang menyatakan keharusan atau kewajiban dalam teks diskusi (sering muncul pada bagian simpulan atau saran).",
+        },
+        {
+          no: 17,
+          subjectId: "indonesia",
+          materi: "Teks Diskusi",
+          level: "L2",
+          jenis: "Tunggal",
+          bentuk: "BS",
+          tp: "Menentukan kata kerja aksi pada teks diskusi",
+          indikator:
+            "Disajikan teks diskusi sebanyak 200–250 kata, murid dapat menentukan kata kerja aksi yang terdapat pada salah satu paragraf teks diskusi.",
+          penjelasan:
+            "<strong>Kata kerja aksi (verba material)</strong> adalah kata kerja yang menunjukkan tindakan fisik atau aktivitas nyata yang dilakukan oleh subjek. Contoh: <em>menyusun, menyalin, menulis, membaca, memverifikasi</em> (bukan kata kerja mental seperti <em>merasa</em> atau <em>menduga</em>).",
+          contoh:
+            "Tentukan <strong>Benar</strong> atau <strong>Salah</strong> pernyataan berikut:<br>Kata <em>menyalin</em> dan <em>menyusun</em> pada paragraf (3) termasuk contoh kata kerja aksi.",
+          kunci: "BENAR",
+          pembahasan:
+            "<em>Menyalin</em> dan <em>menyusun</em> menggambarkan aktivitas atau tindakan nyata yang dilakukan oleh pelajar, sehingga keduanya merupakan kata kerja aksi.",
+        },
+        {
+          no: 18,
+          subjectId: "indonesia",
+          materi: "Teks Diskusi",
+          level: "L2",
+          jenis: "Tunggal",
+          bentuk: "BS",
+          tp: "Menentukan konjungsi perlawanan pada teks diskusi",
+          indikator:
+            "Disajikan teks diskusi sebanyak 200–250 kata, murid dapat menentukan konjungsi perlawanan yang terdapat pada salah satu paragraf teks diskusi.",
+          penjelasan:
+            "<strong>Konjungsi perlawanan (pertentangan)</strong> adalah kata penghubung yang mempertentangkan dua gagasan atau beralih dari argumen pro ke argumen kontra. Contohnya <em>namun, sebaliknya, akan tetapi, sedangkan,</em> dan <em>meskipun demikian</em>.",
+          contoh:
+            "Tentukan <strong>Benar</strong> atau <strong>Salah</strong> pernyataan berikut:<br>Kata <em>'Sebaliknya'</em> di awal paragraf (3) berfungsi sebagai konjungsi perlawanan untuk menghubungkan argumen pro dengan argumen kontra.",
+          kunci: "BENAR",
+          pembahasan:
+            "Kata <em>Sebaliknya</em> mempertentangkan gagasan pendukung di paragraf (2) dengan gagasan penentang di paragraf (3).",
+        },
+        {
+          no: 19,
+          subjectId: "indonesia",
+          materi: "Teks Diskusi",
+          level: "L3",
+          jenis: "Tunggal",
+          bentuk: "PGK",
+          tp: "Menentukan pernyataan yang mendukung isu dari teks diskusi",
+          indikator:
+            "Disajikan teks diskusi sebanyak 200–250 kata, murid dapat menentukan pernyataan yang mendukung isu pada salah satu paragraf.",
+          penjelasan:
+            "<strong>Pernyataan yang mendukung isu</strong> adalah kalimat atau argumen baru yang sejalan dengan pandangan pro dalam bacaan (memperkuat sisi positif topik).",
+          contoh:
+            "Pilih <strong>dua</strong> pernyataan tambahan yang mendukung argumen pro pada paragraf (2)!<br><ol class='option-list' type='1'><li>AI membantu siswa berlatih menyusun kerangka karangan sebelum dikonsultasikan ke guru.</li><li>Siswa tidak perlu lagi berpikir karena semua soal ujian bisa dijawab oleh mesin.</li><li>Akses tanya jawab materi pelajaran menjadi lebih fleksibel kapan pun siswa belajar di rumah.</li><li>Penggunaan teknologi digital terbukti menurunkan minat baca secara permanen.</li></ol>",
+          kunci: "Pernyataan 1 dan 3",
+          pembahasan:
+            "Pernyataan (1) dan (3) memperkuat manfaat AI sebagai alat bantu belajar yang fleksibel dan konstruktif, sejalan dengan gagasan pada paragraf (2).",
+        },
+        {
+          no: 20,
+          subjectId: "indonesia",
+          materi: "Teks Diskusi",
+          level: "L3",
+          jenis: "Tunggal",
+          bentuk: "PGK",
+          tp: "Menganalisis hubungan antargagasan pada dua paragraf dalam teks diskusi",
+          indikator:
+            "Disajikan teks diskusi sebanyak 200–250 kata, murid dapat menentukan perbedaan gagasan dari dua paragraf pada teks diskusi.",
+          penjelasan:
+            "<strong>Hubungan antargagasan</strong> melihat bagaimana satu paragraf berkaitan dengan paragraf berikutnya: apakah bersifat <em>pertentangan</em> (pro vs kontra), <em>sebab-akibat</em>, <em>rincian</em>, atau <em>penyelesaian/simpulan</em>.",
+          contoh:
+            "Pilih <strong>dua</strong> analisis hubungan antargagasan yang tepat pada teks stimulus!<br><ol class='option-list' type='1'><li>Paragraf (3) merupakan gagasan pertentangan terhadap gagasan pada paragraf (2).</li><li>Paragraf (4) merupakan gagasan solusi atas perdebatan pada paragraf (2) dan (3).</li><li>Paragraf (2) berisi penolakan terhadap isu pada paragraf (1).</li><li>Paragraf (4) berisi pengenalan masalah awal sebelum diskusi dimulai.</li></ol>",
+          kunci: "Pernyataan 1 dan 2",
+          pembahasan:
+            "Paragraf (2) dan (3) berhubungan secara kontras atau pertentangan (pro vs kontra), sedangkan paragraf (4) hadir sebagai sintesis atau solusi dari kedua pandangan tersebut.",
+        },
+        {
+          no: 21,
+          subjectId: "indonesia",
+          materi: "Puisi Rakyat",
+          level: "L2",
+          jenis: "Grup",
+          bentuk: "PG",
+          tp: "Menemukan unsur intrinsik (tema) dari puisi rakyat",
+          indikator:
+            "Disajikan teks pantun, murid dapat menemukan tema dari pantun tersebut dengan tepat.",
+          penjelasan:
+            "<strong>Tema pantun</strong> adalah pokok persoalan yang mendasari isi pantun (misalnya pendidikan atau menuntut ilmu, persahabatan, budi pekerti, lingkungan, atau nasihat orang tua). Fokuslah pada <strong>baris ke-3 dan ke-4 (isi)</strong>.",
+          contoh:
+            "Bacalah pantun berikut!<br><em>Pergi ke pasar membeli talas,<br>Jangan lupa membeli ketan.<br>Jika kamu rajin dan tidak malas,<br>Cita-cita tinggi pasti didapatkan.</em><br><br>Tema pantun tersebut adalah...<br><ol class='option-list' type='A'><li>Keindahan alam</li><li>Ketekunan meraih cita-cita</li><li>Kerukunan bertetangga</li><li>Kesehatan tubuh</li></ol>",
+          kunci: "B",
+          pembahasan:
+            "Isi pantun terdapat pada larik 3–4 (<em>'Jika kamu rajin dan tidak malas / Cita-cita tinggi pasti didapatkan'</em>) yang bertemakan ketekunan atau kerja keras untuk meraih cita-cita.",
+        },
+        {
+          no: 22,
+          subjectId: "indonesia",
+          materi: "Puisi Rakyat",
+          level: "L2",
+          jenis: "Grup",
+          bentuk: "PG",
+          tp: "Menganalisis sajak dari puisi rakyat",
+          indikator:
+            "Disajikan teks pantun, murid dapat menemukan sajak akhir dari teks pantun yang disajikan dengan tepat.",
+          penjelasan:
+            "<strong>Sajak (rima) akhir pantun</strong> berpola silang <strong>a-b-a-b</strong>, artinya bunyi suku kata terakhir baris ke-1 sama dengan baris ke-3, dan bunyi baris ke-2 sama dengan baris ke-4.",
+          contoh:
+            "Perhatikan bunyi akhir pantun berikut:<br><em>Berakit-rakit ke hulu, (1)<br>Berenang-renang ke tepian. (2)<br>Bersakit-sakit dahulu, (3)<br>Bersenang-senang kemudian. (4)</em><br><br>Pola sajak akhir pantun di atas adalah...<br><ol class='option-list' type='A'><li>a-a-a-a</li><li>a-a-b-b</li><li>a-b-a-b (bunyi -lu dan -an)</li><li>a-b-b-a</li></ol>",
+          kunci: "C",
+          pembahasan:
+            "Baris 1 dan 3 berakhir dengan bunyi <em>-lu</em> (hulu, dahulu), sedangkan baris 2 dan 4 berakhir dengan bunyi <em>-an</em> (tepian, kemudian), sehingga membentuk pola silang a-b-a-b.",
+        },
+        {
+          no: 23,
+          subjectId: "indonesia",
+          materi: "Puisi Rakyat",
+          level: "L2",
+          jenis: "Grup",
+          bentuk: "PG",
+          tp: "Menemukan gagasan utama dari puisi rakyat (gurindam)",
+          indikator:
+            "Disajikan teks gurindam, murid dapat menemukan gagasan utama dari teks gurindam dengan tepat.",
+          penjelasan:
+            "<strong>Gurindam</strong> terdiri atas dua baris dalam satu bait bersajak <strong>a-a</strong>. Keduanya merupakan isi (tidak memiliki sampiran). Gagasan utamanya adalah nasihat moral yang lahir dari hubungan kedua baris tersebut.",
+          contoh:
+            "Bacalah gurindam berikut!<br><em>Apabila terpelihara lidah,<br>Niscaya dapat daripadanya faedah.</em><br><br>Gagasan utama gurindam tersebut adalah...<br><ol class='option-list' type='A'><li>Manfaat menjaga ucapan dalam kehidupan</li><li>Cara berbicara di depan umum</li><li>Kerugian akibat malas membaca</li><li>Pentingnya menjaga kesehatan mulut</li></ol>",
+          kunci: "A",
+          pembahasan:
+            "<em>'Terpelihara lidah'</em> bermakna menjaga tutur kata atau ucapan agar tidak menyakiti orang lain, yang pada akhirnya mendatangkan kebaikan (faedah).",
+        },
+        {
+          no: 24,
+          subjectId: "indonesia",
+          materi: "Puisi Rakyat",
+          level: "L2",
+          jenis: "Grup",
+          bentuk: "PG",
+          tp: "Menemukan pesan yang disampaikan melalui larik dari puisi rakyat",
+          indikator:
+            "Disajikan teks gurindam, murid dapat menemukan pesan dari larik kalimat dalam teks gurindam dengan tepat.",
+          penjelasan:
+            "<strong>Pesan (amanat)</strong> dalam gurindam umumnya disampaikan secara lugas dan tegas sebagai pedoman perilaku sehari-hari.",
+          contoh:
+            "Bacalah gurindam berikut!<br><em>Barang siapa tiada memegang agama,<br>Sekali-kali tiada boleh dibilangkan nama.</em><br><br>Pesan yang terkandung dalam larik gurindam tersebut adalah...<br><ol class='option-list' type='A'><li>Setiap orang bebas melanggar aturan masyarakat.</li><li>Pegangan agama menjadi landasan utama martabat manusia.</li><li>Nama seseorang hanya dikenang jika ia kaya raya.</li><li>Agama tidak berkaitan dengan perilaku sehari-hari.</li></ol>",
+          kunci: "B",
+          pembahasan:
+            "Larik tersebut menegaskan bahwa orang yang tidak berpegang pada nilai agama akan kehilangan kehormatan atau martabat dirinya.",
+        },
+        {
+          no: 25,
+          subjectId: "indonesia",
+          materi: "Puisi Rakyat",
+          level: "L2",
+          jenis: "Grup",
+          bentuk: "PG",
+          tp: "Menemukan hubungan makna dalam puisi rakyat dengan tepat",
+          indikator:
+            "Disajikan teks gurindam, murid dapat menemukan hubungan makna antarbaris dalam gurindam dengan tepat.",
+          penjelasan:
+            "<strong>Hubungan makna antarbaris gurindam</strong>: baris pertama berisi <strong>sebab, syarat, atau persoalan</strong> (sering diawali kata <em>jika, apabila, barang siapa</em>), sedangkan baris kedua berisi <strong>akibat atau jawaban</strong> (sering diawali <em>maka</em> atau <em>niscaya</em>).",
+          contoh:
+            "Bacalah gurindam berikut!<br><em>Jika hendak mengenal orang berilmu,<br>Bertanya dan belajar tiadalah jemu.</em><br><br>Hubungan makna antara baris pertama dan baris kedua adalah...<br><ol class='option-list' type='A'><li>Pertentangan dan perbandingan</li><li>Syarat/kondisi dan akibat/ciri</li><li>Sampiran dan isi</li><li>Waktu dan tempat kejadian</li></ol>",
+          kunci: "B",
+          pembahasan:
+            "Baris pertama menyatakan syarat atau tujuan (<em>'Jika hendak mengenal orang berilmu'</em>) dan baris kedua menyatakan kondisi atau bukti akibatnya (<em>'Bertanya dan belajar tiadalah jemu'</em>).",
+        },
+        {
+          no: 26,
+          subjectId: "indonesia",
+          materi: "Puisi Rakyat",
+          level: "L2",
+          jenis: "Grup",
+          bentuk: "BS",
+          tp: "Menemukan pernyataan yang benar dari puisi rakyat (syair)",
+          indikator:
+            "Disajikan teks syair, murid dapat menemukan pernyataan yang benar dari syair yang disajikan dengan tepat.",
+          penjelasan:
+            "<strong>Syair</strong> terdiri dari 4 baris sebait, bersajak rata <strong>a-a-a-a</strong>, seluruh barisnya merupakan <strong>isi</strong> (bercerita atau memberi nasihat bersambung), dan umumnya tiap baris terdiri atas 8–14 suku kata.",
+          contoh:
+            "Bacalah bait syair berikut!<br><em>Wahai ananda dengarlah madah,<br>Janganlah hidup berbuat salah,<br>Kepada ilmu hendaklah betah,<br>Supaya hidupmu mendapat berkah.</em><br><br>Tentukan <strong>Benar</strong> atau <strong>Salah</strong>: Semua baris pada syair di atas merupakan isi dan bersajak a-a-a-a.",
+          kunci: "BENAR",
+          pembahasan:
+            "Keempat baris sama-sama berisi nasihat menuntut ilmu dan seluruhnya berakhir dengan bunyi <em>-ah</em> (madah, salah, betah, berkah), sehingga bersajak a-a-a-a.",
+        },
+        {
+          no: 27,
+          subjectId: "indonesia",
+          materi: "Puisi Rakyat",
+          level: "L2",
+          jenis: "Grup",
+          bentuk: "BS",
+          tp: "Mengidentifikasi ciri-ciri puisi rakyat",
+          indikator:
+            "Disajikan ciri-ciri pantun, murid mampu menemukan ciri dari teks pantun dengan tepat.",
+          penjelasan:
+            "<strong>Ciri-ciri utama pantun</strong>: (1) Satu bait terdiri atas 4 larik; (2) Tiap larik terdiri atas 8–12 suku kata; (3) Larik 1–2 adalah sampiran, larik 3–4 adalah isi; (4) Bersajak a-b-a-b.",
+          contoh:
+            "Tentukan <strong>Benar</strong> atau <strong>Salah</strong> pernyataan ciri pantun berikut:<br><em>'Dalam satu bait pantun, baris pertama dan kedua berfungsi sebagai pengantar rima (sampiran), sedangkan maksud utama pantun terdapat pada baris ketiga dan keempat.'</em>",
+          kunci: "BENAR",
+          pembahasan:
+            "Pernyataan tersebut tepat sesuai struktur baku pantun yang membagi 4 larik menjadi 2 larik sampiran dan 2 larik isi.",
+        },
+        {
+          no: 28,
+          subjectId: "indonesia",
+          materi: "Puisi Rakyat",
+          level: "L3",
+          jenis: "Grup",
+          bentuk: "BS",
+          tp: "Menemukan pesan tersirat dari puisi rakyat",
+          indikator:
+            "Disajikan teks gurindam, murid dapat menemukan pesan tersirat dari beberapa larik kalimat dalam teks gurindam dengan tepat.",
+          penjelasan:
+            "<strong>Pesan tersirat</strong> adalah makna mendalam di balik kata-kata gurindam yang perlu ditafsirkan secara kontekstual dalam kehidupan sosial (tidak tertulis secara harfiah kata per kata).",
+          contoh:
+            "Bacalah gurindam berikut:<br><em>Kurang pikir kurang siasat,<br>Tentu dirimu kelak tersesat.</em><br><br>Tentukan <strong>Benar</strong> atau <strong>Salah</strong>: Pesan tersirat gurindam di atas adalah kita perlu mempertimbangkan dampak sebelum mengambil keputusan agar tidak mengalami kegagalan.",
+          kunci: "BENAR",
+          pembahasan:
+            "<em>'Kurang pikir kurang siasat'</em> menyiratkan tindakan tergesa-gesa tanpa perencanaan matang, sedangkan <em>'tersesat'</em> melambangkan kegagalan atau kesalahan arah hidup.",
+        },
+        {
+          no: 29,
+          subjectId: "indonesia",
+          materi: "Puisi Rakyat",
+          level: "L2",
+          jenis: "Grup",
+          bentuk: "PGK",
+          tp: "Menganalisis perbedaan antara dua puisi rakyat dengan tepat",
+          indikator:
+            "Disajikan dua puisi rakyat, murid dapat membedakan antara pantun dan syair dengan tepat.",
+          penjelasan:
+            "<strong>Perbedaan Pantun vs Syair</strong>:<br>• Rima: Pantun <strong>a-b-a-b</strong>, Syair <strong>a-a-a-a</strong>.<br>• Struktur: Pantun memiliki <strong>sampiran (1–2) &amp; isi (3–4)</strong>; Syair <strong>semua baris (1–4) adalah isi</strong>.<br>• Kelengkapan bait: Pantun biasanya selesai dalam 1 bait, sedangkan syair sering bersambung antar-bait.",
+          contoh:
+            "Pilih <strong>dua</strong> perbedaan yang tepat antara pantun dan syair!<br><ol class='option-list' type='1'><li>Pantun bersajak silang (a-b-a-b), sedangkan syair bersajak sama (a-a-a-a).</li><li>Pantun memiliki sampiran pada dua baris awal, sedangkan seluruh baris syair merupakan isi.</li><li>Pantun terdiri atas dua baris sebait, sedangkan syair terdiri atas empat baris sebait.</li><li>Pantun berasal dari sastra Arab, sedangkan syair tidak memiliki aturan suku kata.</li></ol>",
+          kunci: "Pernyataan 1 dan 2",
+          pembahasan:
+            "Baik pantun maupun syair sama-sama terdiri atas 4 baris sebait, namun dibedakan oleh pola rima (a-b-a-b vs a-a-a-a) dan keberadaan sampiran.",
+        },
+        {
+          no: 30,
+          subjectId: "indonesia",
+          materi: "Puisi Rakyat",
+          level: "L2",
+          jenis: "Grup",
+          bentuk: "PGK",
+          tp: "Menemukan alasan yang logis dari pantun teka-teki",
+          indikator:
+            "Disajikan teks pantun teka-teki, murid dapat menemukan beberapa alasan yang logis dari pantun teka-teki dengan benar.",
+          penjelasan:
+            "<strong>Pantun teka-teki</strong> memuat petunjuk ciri-ciri suatu benda atau makhluk pada baris ke-3 dan ke-4. Jawaban beserta alasannya harus sesuai secara logis dengan seluruh petunjuk pada isi pantun.",
+          contoh:
+            "Bacalah pantun teka-teki berikut:<br><em>Berlayar perahu menuju selat,<br>Singgah sebentar di Pulau Bintan.<br>Kalau tuan bijak dan hebat,<br>Hewan apa tanduknya di kaki depan?</em><br><br>Jika jawabannya adalah <strong>ayam jantan</strong>, pilih <strong>dua</strong> alasan logis yang mendukung jawaban tersebut!<br><ol class='option-list' type='1'><li>Ayam jantan memiliki jalu runcing menyerupai tanduk pada bagian kakinya.</li><li>Ayam jantan berkokok setiap pagi membangunkan warga.</li><li>Bagian kepala ayam jantan tidak memiliki tanduk seperti sapi atau kambing.</li><li>Ayam termasuk hewan unggas yang bertelur.</li></ol>",
+          kunci: "Pernyataan 1 dan 3",
+          pembahasan:
+            "Petunjuk pantun berfokus pada <em>'tanduknya di kaki'</em>. Jalu pada kaki ayam jantan menyerupai tanduk (alasan 1), dan tanduk itu memang tidak berada di kepala (alasan 3).",
+        },
+        {
+          no: 31,
+          subjectId: "indonesia",
+          materi: "Menemukan Ciri-Ciri Pantun",
+          level: "L2",
+          jenis: "Tunggal",
+          bentuk: "PG",
+          tp: "Menganalisis unsur-unsur intrinsik pantun (hubungan sampiran dan isi)",
+          indikator:
+            "Disajikan pantun, peserta didik dapat menentukan hubungan sampiran dan isi berdasarkan struktur pantun.",
+          penjelasan:
+            "<strong>Hubungan sampiran dan isi</strong>: secara <em>makna</em>, sampiran (baris 1–2) dan isi (baris 3–4) tidak berhubungan langsung, tetapi secara <em>bunyi/rima</em> keduanya terikat erat untuk menciptakan keselarasan musikalitas.",
+          contoh:
+            "Bacalah pantun berikut:<br><em>Buah cempedak di luar pagar,<br>Ambil galah tolong jolokkan.<br>Saya budak baru belajar,<br>Kalau salah tolong tunjukkan.</em><br><br>Hubungan antara larik 1–2 dan larik 3–4 pada pantun tersebut adalah...<br><ol class='option-list' type='A'><li>Larik 1–2 merupakan sebab dari peristiwa pada larik 3–4.</li><li>Larik 1–2 berfungsi membentuk pola rima akhir (-gar dan -kan) untuk mengantar isi pada larik 3–4.</li><li>Larik 3–4 menjelaskan cara memetik buah cempedak dengan galah.</li><li>Larik 1–4 merupakan satu rangkaian cerita yang tidak terpisahkan.</li></ol>",
+          kunci: "B",
+          pembahasan:
+            "Secara makna tidak ada kaitan antara memetik cempedak dan belajar, tetapi bunyi akhir <em>pagar–belajar</em> dan <em>jolokkan–tunjukkan</em> terikat oleh rima a-b-a-b.",
+        },
+        {
+          no: 32,
+          subjectId: "indonesia",
+          materi: "Menemukan Ciri-Ciri Pantun",
+          level: "L2",
+          jenis: "Grup",
+          bentuk: "PGK",
+          tp: "Menganalisis unsur-unsur intrinsik pantun",
+          indikator:
+            "Disajikan pantun, peserta didik dapat memilih pernyataan yang sesuai dengan ciri-ciri pantun.",
+          penjelasan:
+            "Untuk menguji ciri pantun secara tepat, hitung jumlah larik (4), hitung suku kata tiap larik (8–12 suku kata), cek rima silang (a-b-a-b), dan identifikasi letak isi (larik 3–4).",
+          contoh:
+            "Berdasarkan pantun pada nomor 31, pilih <strong>dua</strong> pernyataan ciri pantun yang tepat!<br><ol class='option-list' type='1'><li>Larik pertama (<em>Bu-ah cem-pe-dak di lu-ar pa-gar</em>) terdiri atas 10 suku kata.</li><li>Bersajak akhir a-b-a-b dengan akhiran -ar dan -kan.</li><li>Isi pantun terletak pada baris pertama dan kedua.</li><li>Satu bait terdiri atas enam larik berirama.</li></ol>",
+          kunci: "Pernyataan 1 dan 2",
+          pembahasan:
+            "Larik pertama memiliki 10 suku kata (memenuhi syarat 8–12 suku kata) dan pola rimanya silang a-b-a-b.",
+        },
+        {
+          no: 33,
+          subjectId: "indonesia",
+          materi: "Penggunaan Pantun dalam Kehidupan Sehari-hari",
+          level: "L2",
+          jenis: "Tunggal",
+          bentuk: "PG",
+          tp: "Menginterpretasi informasi dari pantun untuk mengungkapkan kepedulian/pendapat",
+          indikator:
+            "Disajikan pantun, peserta didik dapat menentukan perilaku yang menjadi sasaran sindiran dalam pantun.",
+          penjelasan:
+            "<strong>Pantun sindiran</strong> digunakan masyarakat untuk menegur perilaku buruk secara halus dan santun tanpa menyakiti perasaan secara frontal.",
+          contoh:
+            "Bacalah pantun berikut:<br><em>Jalan-jalan ke Kota Blitar,<br>Membeli sukun di pinggir kali.<br>Bukan main lagaknya pintar,<br>Ditanya guru diam sekali.</em><br><br>Perilaku yang menjadi sasaran sindiran dalam pantun tersebut adalah...<br><ol class='option-list' type='A'><li>Siswa yang gemar berwisata ke luar kota</li><li>Orang yang suka menyombongkan kepintaran padahal tidak menguasai materi</li><li>Pelajar yang pemalu saat diminta maju ke depan kelas</li><li>Pedagang yang berjualan di pinggir sungai</li></ol>",
+          kunci: "B",
+          pembahasan:
+            "Larik 3–4 (<em>'Bukan main lagaknya pintar / Ditanya guru diam sekali'</em>) menyindir sikap sombong atau sok tahu.",
+        },
+        {
+          no: 34,
+          subjectId: "indonesia",
+          materi: "Penggunaan Pantun dalam Kehidupan Sehari-hari",
+          level: "L2",
+          jenis: "Tunggal",
+          bentuk: "PG",
+          tp: "Menginterpretasi informasi dari pantun untuk mengungkapkan kepedulian",
+          indikator:
+            "Disajikan pantun, peserta didik dapat menginterpretasikan maksud atau pesan yang terkandung dalam pantun.",
+          penjelasan:
+            "<strong>Menginterpretasikan maksud pantun</strong> berarti menafsirkan ajakan, kepedulian sosial, atau nilai moral yang ingin disampaikan pembuat pantun kepada pembaca.",
+          contoh:
+            "Bacalah pantun berikut:<br><em>Air jernih di dalam telaga,<br>Tempat berenang si ikan patin.<br>Lingkungan bersih mari dijaga,<br>Agar terhindar penyakit batin dan lahir.</em><br><br>Maksud pantun tersebut adalah...<br><ol class='option-list' type='A'><li>Mengajak masyarakat memelihara ikan patin di telaga</li><li>Mengajak semua orang menjaga kebersihan lingkungan demi kesehatan bersama</li><li>Melarang warga mandi di telaga yang airnya keruh</li><li>Menjelaskan jenis-jenis penyakit menular</li></ol>",
+          kunci: "B",
+          pembahasan:
+            "Isi pantun mengajak menjaga kebersihan lingkungan agar terhindar dari berbagai penyakit.",
+        },
+        {
+          no: 35,
+          subjectId: "indonesia",
+          materi: "Penggunaan Pantun dalam Kehidupan Sehari-hari",
+          level: "L2",
+          jenis: "Grup",
+          bentuk: "PGK",
+          tp: "Menginterpretasi informasi dari pantun",
+          indikator:
+            "Disajikan pantun, peserta didik dapat memilih beberapa pernyataan yang sesuai dengan informasi dan pesan pantun.",
+          penjelasan:
+            "Cocokkan setiap pilihan pernyataan dengan makna pada bagian isi pantun (baris 3–4) dan dampak logis yang ditimbulkannya.",
+          contoh:
+            "Bacalah pantun berikut:<br><em>Pagi hari minum jamu,<br>Duduk santai di bawah jati.<br>Jangan pelit berbagi ilmu,<br>Ilmu bermanfaat menenangkan hati.</em><br><br>Pilih <strong>dua</strong> pernyataan yang sesuai dengan pesan pantun di atas!<br><ol class='option-list' type='1'><li>Berbagi ilmu kepada sesama tidak akan merugikan diri sendiri.</li><li>Ilmu yang diamalkan dan dibagikan mendatangkan ketenangan batin.</li><li>Ilmu sebaiknya disimpan sendiri agar tidak tersaingi orang lain.</li><li>Minum jamu di pagi hari wajib dilakukan sebelum belajar.</li></ol>",
+          kunci: "Pernyataan 1 dan 2",
+          pembahasan:
+            "Pesan utama pantun adalah ajakan bermurah hati membagikan ilmu karena kebermanfaatannya menenangkan hati (pernyataan 1 dan 2).",
+        },
+        {
+          no: 36,
+          subjectId: "indonesia",
+          materi: "Penggunaan Pantun dalam Kehidupan Sehari-hari",
+          level: "L2",
+          jenis: "Grup",
+          bentuk: "BS",
+          tp: "Menginterpretasi informasi dari pantun (Benar/Salah)",
+          indikator:
+            "Disajikan beberapa pernyataan, peserta didik dapat menentukan benar atau salah berdasarkan informasi dalam pantun.",
+          penjelasan:
+            "Perhatikan detail kata kunci pada isi pantun untuk membedakan pernyataan yang selaras (Benar) dan yang bertentangan (Salah).",
+          contoh:
+            "Berdasarkan pantun pada nomor 35, tentukan <strong>Benar</strong> atau <strong>Salah</strong> pernyataan berikut:<br><em>'Pantun tersebut mengkritik kebiasaan orang yang suka menyembunyikan pengetahuannya dari orang yang membutuhkan.'</em>",
+          kunci: "BENAR",
+          pembahasan:
+            "Ajakan <em>'Jangan pelit berbagi ilmu'</em> secara langsung ditujukan untuk mengingatkan orang yang enggan berbagi pengetahuan kepada sesama.",
+        },
+        {
+          no: 37,
+          subjectId: "indonesia",
+          materi: "Penggunaan Pantun dalam Kehidupan Sehari-hari",
+          level: "L2",
+          jenis: "Tunggal",
+          bentuk: "PG",
+          tp: "Menentukan sikap yang tepat terhadap perilaku dalam pantun",
+          indikator:
+            "Disajikan pantun, peserta didik dapat menentukan sikap yang tepat terhadap perilaku yang digambarkan dalam pantun.",
+          penjelasan:
+            "<strong>Menentukan sikap</strong> berarti memilih respons atau tindakan positif yang paling sesuai dengan nilai budi pekerti yang diajarkan pantun.",
+          contoh:
+            "Bacalah pantun berikut:<br><em>Anak ayam turun sepuluh,<br>Mati satu tinggal sembilan.<br>Tuntutlah ilmu bersungguh-sungguh,<br>Jangan mudah berputus asa di tengah jalan.</em><br><br>Sikap yang tepat sesuai pesan pantun tersebut saat menghadapi materi ujian yang sulit adalah...<br><ol class='option-list' type='A'><li>Menyerah dan menyontek jawaban teman sebangku</li><li>Tetap tekun berlatih soal dan berdiskusi hingga paham</li><li>Mengeluh di media sosial tanpa berusaha belajar</li><li>Menghindari pelajaran yang dianggap sulit</li></ol>",
+          kunci: "B",
+          pembahasan:
+            "Pantun menekankan ketekunan dan sikap pantang menyerah (<em>'Jangan mudah berputus asa'</em>), yang diwujudkan dengan terus berlatih soal.",
+        },
+        {
+          no: 38,
+          subjectId: "indonesia",
+          materi: "Belajar Menulis Pantun",
+          level: "L2",
+          jenis: "Tunggal",
+          bentuk: "PG",
+          tp: "Menulis ungkapan kepedulian dalam pantun menggunakan kosakata kiasan",
+          indikator:
+            "Disajikan beberapa larik pantun, peserta didik dapat menentukan larik yang menggunakan bahasa kiasan untuk mengungkapkan kepedulian.",
+          penjelasan:
+            "<strong>Bahasa kiasan (majas/ungkapan)</strong> adalah kata atau frasa yang maknanya bukan makna sebenarnya (tidak harfiah), digunakan untuk memperindah dan memperhalus ungkapan kepedulian. Contoh: <em>buah hati, ringan tangan, banting tulang, jantung kota, paru-paru dunia</em>.",
+          contoh:
+            "Manakah larik isi pantun berikut yang menggunakan bahasa kiasan untuk mengungkapkan kepedulian lingkungan?<br><ol class='option-list' type='A'><li>Mari kita menanam pohon di halaman sekolah setiap Jumat.</li><li>Jangan tebang hutan sembarangan karena ia paru-paru dunia.</li><li>Sampah plastik harus dibuang ke tempat sampah organik dan anorganik.</li><li>Banjir sering terjadi apabila selokan tersumbat sampah.</li></ol>",
+          kunci: "B",
+          pembahasan:
+            "Frasa <em>'paru-paru dunia'</em> adalah bahasa kiasan (metafora) untuk menyebut hutan sebagai penghasil oksigen bumi.",
+        },
+        {
+          no: 39,
+          subjectId: "indonesia",
+          materi: "Belajar Menulis Pantun",
+          level: "L2",
+          jenis: "Grup",
+          bentuk: "BS",
+          tp: "Menggunakan kosakata denotatif, konotatif, dan kiasan dalam pantun",
+          indikator:
+            "Disajikan beberapa pernyataan tentang penggunaan kosakata dalam pantun, peserta didik dapat menentukan benar atau salah berdasarkan makna kata.",
+          penjelasan:
+            "• <strong>Makna denotatif</strong>: makna lugas atau sebenarnya sesuai kamus (contoh: <em>tangan</em> = anggota tubuh).<br>• <strong>Makna konotatif</strong>: makna tambahan atau nilai rasa tertentu (contoh: <em>tangan kanan</em> = orang kepercayaan; <em>ringan tangan</em> = suka menolong).",
+          contoh:
+            "Tentukan <strong>Benar</strong> atau <strong>Salah</strong> pernyataan berikut:<br>Pada larik pantun <em>'Jadilah anak yang <u>ringan tangan</u> membantu sesama'</em>, frasa yang digarisbawahi bermakna konotatif (kiasan) yang berarti suka menolong.",
+          kunci: "BENAR",
+          pembahasan:
+            "Frasa <em>ringan tangan</em> tidak bermakna harfiah tangan yang bobotnya ringan, melainkan ungkapan konotatif positif yang berarti rajin membantu.",
+        },
+        {
+          no: 40,
+          subjectId: "indonesia",
+          materi: "Persamaan dan Perbedaan Puisi Rakyat",
+          level: "L2",
+          jenis: "Grup",
+          bentuk: "PGK BS",
+          tp: "Mengevaluasi persamaan dan perbedaan pantun, syair, dan gurindam",
+          indikator:
+            "Disajikan beberapa pernyataan, peserta didik dapat menentukan benar atau salah berdasarkan karakteristik ketiga jenis puisi rakyat.",
+          penjelasan:
+            "<strong>Rangkuman Perbandingan 3 Puisi Rakyat</strong>:<br>• <strong>Persamaan</strong>: Ketiganya merupakan puisi lama Nusantara yang terikat aturan baris, rima, dan mengandung nilai moral atau nasihat.<br>• <strong>Perbedaan</strong>:<br>  1. <em>Pantun</em>: 4 baris, rima a-b-a-b, baris 1–2 sampiran dan baris 3–4 isi.<br>  2. <em>Syair</em>: 4 baris, rima a-a-a-a, semua baris merupakan isi.<br>  3. <em>Gurindam</em>: 2 baris, rima a-a, memiliki hubungan sebab-akibat atau syarat-jawaban.",
+          contoh:
+            "Evaluasilah tiga pernyataan perbandingan berikut (Benar/Salah):<br><ol class='option-list' type='1'><li>Pantun dan syair sama-sama terdiri atas empat baris dalam satu bait, tetapi berbeda pola rima akhirnya. (<strong>BENAR</strong>)</li><li>Gurindam hanya terdiri atas dua baris bersajak a-a dan tidak memiliki sampiran. (<strong>BENAR</strong>)</li><li>Syair dan pantun sama-sama memiliki sampiran pada dua baris pertamanya. (<strong>SALAH</strong>)</li></ol>",
+          kunci: "1 (Benar), 2 (Benar), 3 (Salah)",
+          pembahasan:
+            "Pernyataan (1) dan (2) tepat. Pernyataan (3) salah karena syair tidak memiliki sampiran; keempat baris syair seluruhnya merupakan isi.",
+        },
+      ];
+
+      // State
+      let currentView = "subjects"; // "subjects" | "topics" | "detail"
+      let activeSubjectId = null;
+      let activeCollectionId = null;
+      let levelFilter = "ALL";
+      let masteredIds = JSON.parse(
+        localStorage.getItem("sas_ix_all_subjects_mastered") || "[]",
+      );
+
+      // DOM Elements
+      const subjectsView = document.getElementById("subjectsView");
+      const topicsView = document.getElementById("topicsView");
+      const detailView = document.getElementById("detailView");
+      const subjectsGrid = document.getElementById("subjectsGrid");
+      const topicsContentArea = document.getElementById("topicsContentArea");
+      const itemsContainer = document.getElementById("itemsContainer");
+      const stimulusContainer = document.getElementById("stimulusContainer");
+      const searchInput = document.getElementById("searchInput");
+      const clearSearch = document.getElementById("clearSearch");
+      const globalProgressBadge = document.getElementById(
+        "globalProgressBadge",
+      );
+      const btnFilterToggle = document.getElementById("btnFilterToggle");
+      const breadcrumbText = document.getElementById("breadcrumbText");
+
+      function updateGlobalProgress() {
+        const span = globalProgressBadge.querySelector("span");
+        span.textContent = `${masteredIds.length} / ${KISI_ITEMS.length} Dikuasai`;
+      }
+
+      function toggleMastered(no) {
+        if (masteredIds.includes(no)) {
+          masteredIds = masteredIds.filter((id) => id !== no);
+        } else {
+          masteredIds.push(no);
+        }
+        localStorage.setItem(
+          "sas_ix_all_subjects_mastered",
+          JSON.stringify(masteredIds),
+        );
+        updateGlobalProgress();
+        renderDetailItems();
+      }
+
+      function switchView(viewName) {
+        currentView = viewName;
+        subjectsView.classList.remove("active");
+        topicsView.classList.remove("active");
+        detailView.classList.remove("active");
+
+        if (viewName === "subjects") {
+          subjectsView.classList.add("active");
+          breadcrumbText.innerHTML = `Beranda • 10 Mata Pelajaran`;
+        } else if (viewName === "topics") {
+          topicsView.classList.add("active");
+          const subj = SUBJECTS.find((s) => s.id === activeSubjectId);
+          breadcrumbText.innerHTML = `<span class="crumb-link" onclick="goHome()">Beranda</span> &rsaquo; ${subj.num}. ${subj.name}`;
+        } else if (viewName === "detail") {
+          detailView.classList.add("active");
+          const ALL_COLS = [...INDO_COLLECTIONS, ...PAI_COLLECTIONS];
+          if (
+            activeSubjectId &&
+            activeCollectionId &&
+            !activeCollectionId.startsWith("ALL")
+          ) {
+            const subj = SUBJECTS.find((s) => s.id === activeSubjectId);
+            const col = ALL_COLS.find((c) => c.id === activeCollectionId);
+            breadcrumbText.innerHTML = `<span class="crumb-link" onclick="goHome()">Beranda</span> &rsaquo; <span class="crumb-link" onclick="openSubject('${subj.id}')">${subj.name}</span> &rsaquo; ${col.title}`;
+          } else if (activeSubjectId) {
+            const subj = SUBJECTS.find((s) => s.id === activeSubjectId);
+            breadcrumbText.innerHTML = `<span class="crumb-link" onclick="goHome()">Beranda</span> &rsaquo; <span class="crumb-link" onclick="openSubject('${subj.id}')">${subj.name}</span> &rsaquo; Semua Materi`;
+          } else {
+            breadcrumbText.innerHTML = `<span class="crumb-link" onclick="goHome()">Beranda</span> &rsaquo; Semua Materi &amp; Pencarian`;
+          }
+        }
+      }
+
+      function goHome() {
+        activeSubjectId = null;
+        activeCollectionId = null;
+        searchInput.value = "";
+        clearSearch.style.display = "none";
+        renderSubjects();
+        switchView("subjects");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderSubjects() {
+        subjectsGrid.innerHTML = "";
+        SUBJECTS.forEach((subj) => {
+          const subjItems = KISI_ITEMS.filter((i) => i.subjectId === subj.id);
+          const doneCount = subjItems.filter((i) =>
+            masteredIds.includes(i.no),
+          ).length;
+
+          const card = document.createElement("div");
+          card.className = "folder-card";
+          card.innerHTML = `
+          <div class="folder-tab" style="background: ${subj.color};"></div>
+          <div class="folder-body">
+            <div class="folder-top">
+              <div class="folder-icon-box" style="background: ${subj.color};">
+                ${subj.icon}
+              </div>
+              <div class="folder-meta">
+                <div>
+                  ${
+                    subj.ready
+                      ? `<span class="status-tag">TERSEDIA • ${subjItems.length} SOAL</span>`
+                      : `<span class="status-tag pending">MENYUSUL</span>`
+                  }
+                </div>
+                <div style="font-weight: 700; color: #374151;">Mapel ${subj.num}</div>
+                <div style="margin-top: 3px; color: #111111;">
+                  ${subj.ready ? `Progres: ${doneCount}/${subjItems.length} selesai` : "Menunggu kisi-kisi"}
+                </div>
+              </div>
+            </div>
+            <div class="folder-title">
+              <span>${subj.num}. ${subj.name}</span>
+              ${ICONS.arrowRight}
+            </div>
+          </div>
+        `;
+          card.addEventListener("click", () => openSubject(subj.id));
+          subjectsGrid.appendChild(card);
+        });
+      }
+
+      function openSubject(subjectId) {
+        activeSubjectId = subjectId;
+        activeCollectionId = null;
+        const subj = SUBJECTS.find((s) => s.id === subjectId);
+
+        document.getElementById("subjectHeaderIcon").innerHTML = subj.icon;
+        document.getElementById("subjectHeaderIcon").style.background =
+          subj.color;
+        document.getElementById("subjectHeaderTitle").textContent =
+          `${subj.num}. ${subj.fullName}`;
+        document.getElementById("subjectHeaderSubtitle").textContent =
+          subj.desc;
+
+        if (
+          subj.ready &&
+          (subjectId === "indonesia" || subjectId === "agama")
+        ) {
+          const colsList =
+            subjectId === "indonesia" ? INDO_COLLECTIONS : PAI_COLLECTIONS;
+          const totalSubjItems = KISI_ITEMS.filter(
+            (i) => i.subjectId === subjectId,
+          ).length;
+          const allBtnLabel =
+            subjectId === "indonesia"
+              ? "Lihat Semua (1–40)"
+              : `Lihat Semua (${totalSubjItems} Soal)`;
+          const allColCode = subjectId === "indonesia" ? "ALL_INDO" : "ALL_PAI";
+
+          let html = `
+          <div class="section-header">
+            <h3 class="section-title">Pilih Folder Bab Kisi-Kisi ${subj.name}</h3>
+            <button class="neo-btn yellow" onclick="openCollection('${allColCode}')">${allBtnLabel}</button>
+          </div>
+          <div class="collections-grid">
+        `;
+
+          colsList.forEach((col) => {
+            const colItems = KISI_ITEMS.filter((item) =>
+              subjectId === "indonesia"
+                ? item.subjectId === "indonesia" &&
+                  item.no >= col.range[0] &&
+                  item.no <= col.range[1]
+                : item.collectionId === col.id,
+            );
+            const countDone = colItems.filter((item) =>
+              masteredIds.includes(item.no),
+            ).length;
+            const totalInCol = colItems.length;
+
+            html += `
+            <div class="folder-card" onclick="openCollection('${col.id}')">
+              <div class="folder-tab" style="background: ${col.color};"></div>
+              <div class="folder-body">
+                <div class="folder-top">
+                  <div class="folder-icon-box" style="background: ${col.color};">
+                    ${col.icon}
+                  </div>
+                  <div class="folder-meta">
+                    <div>${col.meta}</div>
+                    <div style="font-weight: 600; color: #6B7280; margin-top: 2px;">${col.subMeta}</div>
+                    <div style="margin-top: 5px; color: #111111;">Selesai: ${countDone}/${totalInCol}</div>
+                  </div>
+                </div>
+                <div class="folder-title">
+                  <span>${col.title}</span>
+                  ${ICONS.arrowRight}
+                </div>
+              </div>
+            </div>
+          `;
+          });
+
+          html += `</div>`;
+          topicsContentArea.innerHTML = html;
+        } else {
+          topicsContentArea.innerHTML = `
+          <div class="placeholder-box">
+            <div class="placeholder-icon-wrap" style="background: ${subj.color};">
+              ${subj.icon}
+            </div>
+            <h3>Folder Materi ${subj.name} Siap Diisi</h3>
+            <p class="placeholder-desc">
+              Halaman untuk mata pelajaran <strong>${subj.fullName}</strong> sudah disiapkan dalam struktur portal belajar ini. Kirimkan file atau foto kisi-kisi ${subj.name} kapan saja agar bagian penjelasan materi, contoh soal, dan pembahasannya langsung ditambahkan ke dalam folder ini.
+            </p>
+            <button class="neo-btn yellow" onclick="goHome()">Kembali ke Daftar 10 Mapel</button>
+          </div>
+        `;
+        }
+
+        switchView("topics");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function openCollection(colId) {
+        activeCollectionId = colId;
+        switchView("detail");
+        renderDetailItems();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderDetailItems() {
+        const query = searchInput.value.trim().toLowerCase();
+        let filtered = [...KISI_ITEMS];
+
+        const ALL_COLS = [...INDO_COLLECTIONS, ...PAI_COLLECTIONS];
+        if (
+          activeCollectionId &&
+          !activeCollectionId.startsWith("ALL") &&
+          !query
+        ) {
+          const col = ALL_COLS.find((c) => c.id === activeCollectionId);
+          document.getElementById("detailTitle").textContent = col.title;
+          document.getElementById("detailSubtitle").textContent =
+            `${col.meta} • ${col.subMeta}`;
+          document.getElementById("detailIcon").innerHTML = col.icon;
+          document.getElementById("detailIcon").style.background = col.color;
+
+          if (col.subjectId === "indonesia") {
+            filtered = filtered.filter(
+              (item) =>
+                item.subjectId === "indonesia" &&
+                item.no >= col.range[0] &&
+                item.no <= col.range[1],
+            );
+          } else {
+            filtered = filtered.filter((item) => item.collectionId === col.id);
+          }
+
+          if (col.hasDiskusiStimulus) {
+            stimulusContainer.innerHTML = `
+            <div class="stimulus-box">
+              <span class="stimulus-label">
+                ${ICONS.doc}
+                <span>${STIMULUS_DISKUSI.label}</span>
+              </span>
+              <div class="stimulus-text">
+                ${STIMULUS_DISKUSI.paragraphs.map((p) => `<p>${p}</p>`).join("")}
+              </div>
+            </div>
+          `;
+          } else {
+            stimulusContainer.innerHTML = "";
+          }
+        } else if (activeCollectionId === "ALL_INDO" && !query) {
+          filtered = filtered.filter((item) => item.subjectId === "indonesia");
+          document.getElementById("detailTitle").textContent =
+            "Semua Materi Bahasa Indonesia (No. 1–40)";
+          document.getElementById("detailSubtitle").textContent =
+            "Penjelasan rata kiri-kanan, contoh soal, dan pembahasan lengkap";
+          document.getElementById("detailIcon").innerHTML = ICONS.indonesia;
+          document.getElementById("detailIcon").style.background =
+            "var(--yellow)";
+          stimulusContainer.innerHTML = "";
+        } else if (activeCollectionId === "ALL_PAI" && !query) {
+          filtered = filtered.filter((item) => item.subjectId === "agama");
+          document.getElementById("detailTitle").textContent =
+            "Semua Materi Agama Islam / PAI (5 Bab • 15 Indikator)";
+          document.getElementById("detailSubtitle").textContent =
+            "Menuntut Ilmu & Mim Sukun, Hari Akhir, QS. Ar-Rum, Qurban & Aqiqah, Islam Nusantara";
+          document.getElementById("detailIcon").innerHTML = ICONS.agama;
+          document.getElementById("detailIcon").style.background = "#2DD4BF";
+          stimulusContainer.innerHTML = "";
+        } else {
+          document.getElementById("detailTitle").textContent = query
+            ? `Hasil Pencarian: "${searchInput.value}"`
+            : "Semua Materi Aktif (B. Indonesia 40 + PAI 15)";
+          document.getElementById("detailSubtitle").textContent =
+            "Penjelasan rata kiri-kanan, contoh soal, dan pembahasan lengkap";
+          document.getElementById("detailIcon").innerHTML = ICONS.book;
+          document.getElementById("detailIcon").style.background =
+            "var(--yellow)";
+          stimulusContainer.innerHTML = "";
+        }
+
+        if (levelFilter !== "ALL") {
+          filtered = filtered.filter((item) => item.level === levelFilter);
+        }
+
+        if (query) {
+          // Also check if user searches a subject name directly
+          const matchedSubject = SUBJECTS.find(
+            (s) =>
+              s.name.toLowerCase() === query ||
+              s.fullName.toLowerCase() === query,
+          );
+          if (matchedSubject && !matchedSubject.ready) {
+            openSubject(matchedSubject.id);
+            return;
+          }
+
+          filtered = filtered.filter((item) => {
+            const noMatch = `no ${item.no}` === query || `${item.no}` === query;
+            return (
+              noMatch ||
+              item.tp.toLowerCase().includes(query) ||
+              item.materi.toLowerCase().includes(query) ||
+              item.indikator.toLowerCase().includes(query) ||
+              item.penjelasan.toLowerCase().includes(query)
+            );
+          });
+        }
+
+        if (filtered.length === 0) {
+          itemsContainer.innerHTML = `
+          <div class="empty-state">
+            <p style="font-size: 1.08rem; font-weight: 800; margin-bottom: 6px;">Materi tidak ditemukan</p>
+            <p style="font-size: 0.9rem; color: #4B5563;">Jika kamu mencari mapel lain (seperti IPA, IPS, Matematika, dll.), klik tombol <strong>Semua Mapel</strong> di pojok kiri atas.</p>
+          </div>
+        `;
+          return;
+        }
+
+        itemsContainer.innerHTML = "";
+        filtered.forEach((item) => {
+          const isDone = masteredIds.includes(item.no);
+          const card = document.createElement("article");
+          card.className = `item-card ${isDone ? "done" : ""}`;
+          card.innerHTML = `
+          <div class="item-top">
+            <div class="item-tags">
+              <span class="tag mapel">${item.subjectId === "agama" ? "Agama Islam (PAI)" : "B. Indonesia"}</span>
+              <span class="tag no">${item.displayNo ? item.displayNo : "Soal No. " + item.no}</span>
+              <span class="tag level">Level ${item.level}</span>
+              <span class="tag bentuk">${item.bentuk} • ${item.jenis}</span>
+            </div>
+            <button class="check-btn ${isDone ? "checked" : ""}" data-no="${item.no}">
+              ${isDone ? ICONS.check : ICONS.circle}
+              <span>${isDone ? "Sudah Paham" : "Tandai Paham"}</span>
+            </button>
+          </div>
+
+          <h3 class="item-tp">${item.tp}</h3>
+          <div class="item-indikator"><strong>Indikator:</strong> ${item.indikator}</div>
+
+          <div class="sub-tabs">
+            <button class="sub-tab active" data-target="penjelasan-${item.no}">
+              ${ICONS.doc}
+              <span>1. Penjelasan</span>
+            </button>
+            <button class="sub-tab" data-target="contoh-${item.no}">
+              ${ICONS.help}
+              <span>2. Contoh Soal</span>
+            </button>
+            <button class="sub-tab" data-target="pembahasan-${item.no}">
+              ${ICONS.key}
+              <span>3. Kunci &amp; Pembahasan</span>
+            </button>
+          </div>
+
+          <div class="tab-panel active" id="penjelasan-${item.no}">
+            ${item.penjelasan}
+          </div>
+          <div class="tab-panel" id="contoh-${item.no}">
+            ${item.contoh}
+          </div>
+          <div class="tab-panel pembahasan-panel" id="pembahasan-${item.no}">
+            <div class="answer-key">
+              ${ICONS.check}
+              <span>Kunci Jawaban: ${item.kunci}</span>
+            </div>
+            <p>${item.pembahasan}</p>
+          </div>
+        `;
+
+          card.querySelectorAll(".sub-tab").forEach((tabBtn) => {
+            tabBtn.addEventListener("click", () => {
+              card
+                .querySelectorAll(".sub-tab")
+                .forEach((b) => b.classList.remove("active"));
+              card
+                .querySelectorAll(".tab-panel")
+                .forEach((p) => p.classList.remove("active"));
+              tabBtn.classList.add("active");
+              card
+                .querySelector(`#${tabBtn.dataset.target}`)
+                .classList.add("active");
+            });
+          });
+
+          card
+            .querySelector(".check-btn")
+            .addEventListener("click", () => toggleMastered(item.no));
+          itemsContainer.appendChild(card);
+        });
+      }
+
+      // Navigation & Events
+      document.getElementById("btnHome").addEventListener("click", goHome);
+      document
+        .getElementById("btnBackToSubjects")
+        .addEventListener("click", goHome);
+
+      document
+        .getElementById("btnBackFromDetail")
+        .addEventListener("click", () => {
+          if (activeSubjectId) {
+            openSubject(activeSubjectId);
+          } else {
+            goHome();
+          }
+        });
+
+      document
+        .getElementById("btnShowAllActive")
+        .addEventListener("click", () => {
+          activeSubjectId = null;
+          openCollection("ALL");
+        });
+
+      searchInput.addEventListener("input", () => {
+        const val = searchInput.value.trim();
+        clearSearch.style.display = val ? "block" : "none";
+        if (val) {
+          // Check if query matches one of the 10 subjects by name
+          const subjMatch = SUBJECTS.find(
+            (s) =>
+              s.name.toLowerCase().includes(val.toLowerCase()) &&
+              val.length >= 2,
+          );
+          if (subjMatch && currentView === "subjects") {
+            // Filter subjects grid live if on home screen, unless searching specific topic
+            const topicHit = KISI_ITEMS.some(
+              (i) =>
+                i.tp.toLowerCase().includes(val.toLowerCase()) ||
+                i.materi.toLowerCase().includes(val.toLowerCase()) ||
+                `no ${i.no}` === val.toLowerCase() ||
+                `${i.no}` === val,
+            );
+            if (!topicHit) {
+              subjectsGrid.innerHTML = "";
+              SUBJECTS.filter(
+                (s) =>
+                  s.name.toLowerCase().includes(val.toLowerCase()) ||
+                  s.fullName.toLowerCase().includes(val.toLowerCase()),
+              ).forEach((subj) => {
+                const subjItems = KISI_ITEMS.filter(
+                  (i) => i.subjectId === subj.id,
+                );
+                const doneCount = subjItems.filter((i) =>
+                  masteredIds.includes(i.no),
+                ).length;
+                const card = document.createElement("div");
+                card.className = "folder-card";
+                card.innerHTML = `
+                <div class="folder-tab" style="background: ${subj.color};"></div>
+                <div class="folder-body">
+                  <div class="folder-top">
+                    <div class="folder-icon-box" style="background: ${subj.color};">${subj.icon}</div>
+                    <div class="folder-meta">
+                      <div>${subj.ready ? `<span class="status-tag">TERSEDIA • ${subjItems.length} SOAL</span>` : `<span class="status-tag pending">MENYUSUL</span>`}</div>
+                      <div style="font-weight: 700; color: #374151;">Mapel ${subj.num}</div>
+                      <div style="margin-top: 3px; color: #111111;">${subj.ready ? `Progres: ${doneCount}/${subjItems.length} selesai` : "Menunggu kisi-kisi"}</div>
+                    </div>
+                  </div>
+                  <div class="folder-title"><span>${subj.num}. ${subj.name}</span>${ICONS.arrowRight}</div>
+                </div>
+              `;
+                card.addEventListener("click", () => openSubject(subj.id));
+                subjectsGrid.appendChild(card);
+              });
+              return;
+            }
+          }
+          switchView("detail");
+          renderDetailItems();
+        } else {
+          goHome();
+        }
+      });
+
+      clearSearch.addEventListener("click", () => {
+        searchInput.value = "";
+        clearSearch.style.display = "none";
+        goHome();
+      });
+
+      btnFilterToggle.addEventListener("click", () => {
+        const order = ["ALL", "L1", "L2", "L3"];
+        levelFilter = order[(order.indexOf(levelFilter) + 1) % order.length];
+        btnFilterToggle.textContent =
+          levelFilter === "ALL" ? "L*" : levelFilter;
+        if (currentView !== "detail") {
+          activeSubjectId = null;
+          openCollection("ALL");
+        } else {
+          renderDetailItems();
+        }
+      });
+
+      const infoModal = document.getElementById("infoModal");
+      document
+        .getElementById("btnInfo")
+        .addEventListener("click", () => infoModal.classList.add("open"));
+      document
+        .getElementById("btnCloseModal")
+        .addEventListener("click", () => infoModal.classList.remove("open"));
+      infoModal.addEventListener("click", (e) => {
+        if (e.target === infoModal) infoModal.classList.remove("open");
+      });
+
+      // Init
+      updateGlobalProgress();
+      renderSubjects();
+    </script>
+  </body>
+</html>
